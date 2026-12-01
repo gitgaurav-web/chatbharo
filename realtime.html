@@ -1977,6 +1977,8 @@
             gap: 4px;
             min-width: 260px;
             max-width: calc(100vw - 28px);
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
             animation: attachMenuPop 0.18s cubic-bezier(0.16, 1, 0.3, 1);
         }
         @keyframes attachMenuPop {
@@ -2784,8 +2786,6 @@
                 </div>
             </div>
             <div class="header-right">
-                <button class="header-action-btn search-btn" id="searchToggleBtn" onclick="toggleChatSearch()" title="Search in Chat">🔍</button>
-                <button class="header-action-btn wallpaper-btn" id="wallpaperBtn" onclick="openWallpaperModal()" title="Change Wallpaper">🎨</button>
                 <button class="header-action-btn share-btn" id="shareRoomBtn" onclick="shareRoomLink()" title="Share Room Link">
                     <svg class="header-btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="18" cy="5" r="3"></circle>
@@ -2914,6 +2914,13 @@
                     <div class="attach-item-info">
                         <div class="attach-item-title">Burner Messages</div>
                         <div class="attach-item-sub" id="attachBurnerStatus">Auto-deletes messages (Currently Off)</div>
+                    </div>
+                </div>
+                <div class="attach-item" onclick="toggleChatSearch(true)">
+                    <span class="attach-item-icon">🔍</span>
+                    <div class="attach-item-info">
+                        <div class="attach-item-title">Search Messages</div>
+                        <div class="attach-item-sub">Find messages &amp; keywords in chat</div>
                     </div>
                 </div>
                 <div class="attach-item" onclick="openWallpaperModal()">
@@ -4741,6 +4748,8 @@
     let searchMatches = [];
     let currentMatchIndex = -1;
     window.toggleChatSearch = (forceState) => {
+        const menu = document.getElementById("attachMenu");
+        if (menu) menu.style.display = "none";
         const bar = document.getElementById("chatSearchBar");
         if (!bar) return;
         const isOpen = bar.style.display !== "none" && bar.style.display !== "";
