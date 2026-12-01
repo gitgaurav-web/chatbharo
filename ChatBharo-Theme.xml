@@ -10,7 +10,8 @@
     <!-- Primary SEO Meta Tags -->
     <meta name="title" content="ChatBharo - Free Realtime Chat Rooms Online | Instant Anonymous Chat"/>
     <meta name="description" content="ChatBharo (chatbharo.blogspot.com) - Free instant realtime chat rooms with zero registration. Enjoy Live Polls, View Once Photos, Self-Destruct Burner Mode, GIFs, Voice Notes &amp; 50MB Folder Sharing."/>
-    <meta name="keywords" content="ChatBharo, chat bharo, chatbharo.blogspot.com, chatbharo online, chatbharo app, free realtime chat room, anonymous chat without registration, instant online chat no login, temporary chat room, self destruct burner chat, view once photo chat, live polls chat room, 50mb file sharing chat, folder zip sharing chat, voice notes chat, gif stickers chat, private group chat code, free online chat india, hinglish chat room, shareable room link"/>
+    <meta name="keywords" content="ChatBharo, chatbharo, chat bharo, chatbharo.blogspot.com, chatbharo blogspot, chatbharo online, chatbharo app, chatbharo chat room, chatbharo login, chatbharo live, chatbharo website, chatbharo india, free realtime chat room, anonymous chat without registration, instant online chat no login, bina login chat room, free group chat online india, temporary private chat room, 3 digit code chat room, custom room code chat, self destruct burner chat, disappearing messages chat, view once photo chat, 1 time view photo chat, live polls voting chat room, 50mb file sharing chat, send folder zip online chat, apk pdf video sharing chat, voice notes audio chat room, gif and stickers chat, pinned messages chat, chat search web app, dark cyberpunk neon chat, oled black chat theme, web tech chat room, friends online chat link, shareable chat room url, hinglish chat app, firebase realtime chat web app"/>
+    <meta name="subject" content="ChatBharo - Free Realtime Anonymous Chat Rooms &amp; Instant File Sharing"/>
     <meta name="author" content="Gaurav Kumar"/>
     <meta name="application-name" content="ChatBharo"/>
     <meta name="apple-mobile-web-app-title" content="ChatBharo"/>
@@ -18,7 +19,10 @@
     <meta name="language" content="English, Hindi"/>
     <meta name="distribution" content="global"/>
     <meta name="rating" content="general"/>
+    <meta name="revisit-after" content="1 days"/>
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
+    <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
     <link rel="canonical" href="https://chatbharo.blogspot.com/"/>
 
     <!-- Google Fonts: Inter for modern professional typography -->
@@ -43,6 +47,17 @@
     <meta name="twitter:title" content="ChatBharo - Free Realtime Chat Rooms Online"/>
     <meta name="twitter:description" content="Instant realtime chat rooms with zero login. Live Polls, View Once Photos, Burner Mode, GIFs, Voice Notes and 50MB Folder Sharing."/>
     <meta name="twitter:image" content="https://raw.githubusercontent.com/gitgaurav-web/chatbharo/main/assets/logo.png"/>
+
+    <!-- Schema.org JSON-LD: WebSite (Site Name for Google Search) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "ChatBharo",
+      "alternateName": ["Chat Bharo", "ChatBharo Blogspot", "ChatBharo Online"],
+      "url": "https://chatbharo.blogspot.com/"
+    }
+    </script>
 
     <!-- Schema.org JSON-LD: WebApplication + Rich Features -->
     <script type="application/ld+json">
@@ -2932,6 +2947,19 @@
                 <div class="seo-faq-q">Is ChatBharo free and safe without login?</div>
                 <div class="seo-faq-a">Yes, ChatBharo is 100% free and anonymous. Rooms and all shared data auto-delete permanently every 10 days.</div>
             </div>
+            <div style="display:flex; flex-wrap:wrap; gap:5px; padding-top:4px;">
+                <span class="feature-pill">ChatBharo Online</span>
+                <span class="feature-pill">No-Login Chat</span>
+                <span class="feature-pill">Anonymous Rooms</span>
+                <span class="feature-pill">Live Polls</span>
+                <span class="feature-pill">View Once Media</span>
+                <span class="feature-pill">Burner Timer</span>
+                <span class="feature-pill">50MB Folder Share</span>
+                <span class="feature-pill">Voice Chat</span>
+            </div>
+            <noscript>
+                <p>ChatBharo (https://chatbharo.blogspot.com/) requires JavaScript to run realtime anonymous chat rooms, live polls, view once photos, self-destruct burner mode, voice notes, and 50MB file sharing.</p>
+            </noscript>
         </section>
     </div>
 
