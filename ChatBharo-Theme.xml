@@ -2114,6 +2114,589 @@
         .file-download-btn:active {
             transform: scale(0.92);
         }
+
+    
+        /* ========================================================
+           CHATBHARO POWER FEATURES: 8 NEXT-GEN EXTENSIONS
+           ======================================================== */
+
+        /* 1. WALLPAPERS (PRESET MODES) */
+        #messages.wallpaper-cyberpunk {
+            background-color: #070b14;
+            background-image: radial-gradient(rgba(139, 92, 246, 0.12) 1.5px, transparent 0);
+            background-size: 24px 24px;
+        }
+        #messages.wallpaper-oled {
+            background-color: #000000 !important;
+            background-image: none !important;
+        }
+        #messages.wallpaper-nebula {
+            background-color: #060814;
+            background-image: radial-gradient(circle at 20% 20%, rgba(224, 102, 217, 0.15) 0%, transparent 40%),
+                              radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.15) 0%, transparent 40%),
+                              radial-gradient(circle at 50% 50%, rgba(124, 58, 237, 0.1) 0%, transparent 50%);
+            background-size: 100% 100%;
+        }
+        #messages.wallpaper-whatsapp {
+            background-color: #0b141a;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+        #messages.wallpaper-midnight {
+            background-color: #040918;
+            background-image: radial-gradient(rgba(56, 189, 248, 0.14) 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+
+        /* 2. CHAT SEARCH BAR */
+        .chat-search-bar {
+            width: 100%;
+            background: rgba(14, 21, 38, 0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.25);
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+            z-index: 95;
+            box-sizing: border-box;
+            animation: slideDownSearch 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes slideDownSearch {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .search-input-wrap {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            background: rgba(22, 33, 58, 0.85);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 18px;
+            padding: 0 10px;
+            gap: 6px;
+            height: 34px;
+        }
+        .search-input-wrap:focus-within {
+            border-color: #38bdf8;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+        }
+        .search-input-wrap input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #ffffff;
+            font-size: 13.5px !important;
+        }
+        .search-count {
+            font-size: 11px;
+            color: #94a3b8;
+            font-family: ui-monospace, monospace;
+            white-space: nowrap;
+        }
+        .search-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        .search-nav-btn, .search-close-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #cbd5e1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            transition: all 0.15s ease;
+        }
+        .search-nav-btn:hover, .search-close-btn:hover {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: #38bdf8;
+            color: #38bdf8;
+        }
+        mark.search-highlight {
+            background: rgba(234, 179, 8, 0.45);
+            color: #ffffff;
+            border-radius: 3px;
+            padding: 0 2px;
+        }
+        mark.search-highlight.active-match {
+            background: #e066d9;
+            color: #ffffff;
+            box-shadow: 0 0 8px #e066d9;
+        }
+
+        /* 3. PINNED MESSAGES BANNER */
+        .pinned-message-bar {
+            width: 100%;
+            background: rgba(14, 21, 38, 0.95);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-sizing: border-box;
+            cursor: pointer;
+            z-index: 94;
+            transition: background 0.15s ease;
+        }
+        .pinned-message-bar:hover {
+            background: rgba(22, 33, 58, 0.98);
+        }
+        .pinned-icon {
+            font-size: 15px;
+            color: #38bdf8;
+            flex-shrink: 0;
+        }
+        .pinned-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            text-align: left;
+        }
+        .pinned-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: #38bdf8;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .pinned-text {
+            font-size: 12.5px;
+            color: #f1f5f9;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .pinned-close-btn {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            font-size: 13px;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.15s ease;
+        }
+        .pinned-close-btn:hover {
+            color: #f43f5e;
+        }
+
+        /* 4. SELF-DESTRUCT BURNER TIMER */
+        .burner-bar-indicator {
+            padding: 4px 10px;
+            background: linear-gradient(90deg, rgba(239, 68, 68, 0.22), rgba(249, 115, 22, 0.22));
+            border-bottom: 1px solid rgba(239, 68, 68, 0.4);
+            color: #fca5a5;
+            font-size: 11.5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            animation: burnerFlamePulse 2s infinite ease-in-out;
+        }
+        @keyframes burnerFlamePulse {
+            0%, 100% { opacity: 0.9; }
+            50% { opacity: 1; border-color: rgba(239, 68, 68, 0.7); }
+        }
+        .burner-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            background: rgba(239, 68, 68, 0.25);
+            border: 1px solid rgba(239, 68, 68, 0.5);
+            color: #fca5a5;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 1px 5px;
+            border-radius: 8px;
+            margin-left: 6px;
+            font-family: ui-monospace, monospace;
+        }
+        .disintegrate-out {
+            animation: disintegrateDust 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+            transform-origin: center;
+        }
+        @keyframes disintegrateDust {
+            0% { transform: scale(1); opacity: 1; filter: blur(0); }
+            50% { transform: scale(1.04) translateY(-3px); opacity: 0.7; filter: blur(2px); }
+            100% { transform: scale(0.6) translateY(-14px); opacity: 0; filter: blur(8px); }
+        }
+
+        /* 5. VIEW ONCE MEDIA */
+        .view-once-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            background: rgba(22, 33, 58, 0.6);
+            border: 1px dashed rgba(56, 189, 248, 0.4);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            user-select: none;
+            min-width: 190px;
+        }
+        .view-once-card:hover {
+            background: rgba(56, 189, 248, 0.12);
+            border-color: #38bdf8;
+            transform: translateY(-1px);
+        }
+        .view-once-card.opened {
+            opacity: 0.55;
+            cursor: default;
+            border-style: solid;
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+        .view-once-card.opened:hover {
+            background: rgba(22, 33, 58, 0.6);
+            transform: none;
+        }
+        .view-once-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(56, 189, 248, 0.18);
+            border: 1.5px solid #38bdf8;
+            color: #38bdf8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+        .view-once-badge.opened {
+            border-color: #94a3b8;
+            color: #94a3b8;
+            background: rgba(148, 163, 184, 0.15);
+        }
+        .view-once-info {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .view-once-title {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        .view-once-sub {
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        /* 6. LIVE POLLS & VOTING */
+        .poll-card {
+            padding: 12px 14px;
+            background: rgba(14, 21, 38, 0.7);
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            border-radius: 14px;
+            min-width: 230px;
+            max-width: 330px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+        }
+        .poll-question {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.35;
+        }
+        .poll-meta {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: -6px;
+        }
+        .poll-options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .poll-option-row {
+            position: relative;
+            background: rgba(22, 33, 58, 0.7);
+            border: 1px solid rgba(139, 92, 246, 0.25);
+            border-radius: 9px;
+            padding: 7px 10px;
+            cursor: pointer;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            transition: all 0.15s ease;
+        }
+        .poll-option-row:hover {
+            border-color: #38bdf8;
+            background: rgba(30, 41, 69, 0.85);
+        }
+        .poll-option-row.voted {
+            border-color: #e066d9;
+            box-shadow: 0 0 8px rgba(224, 102, 217, 0.25);
+        }
+        .poll-progress-bar {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, rgba(224, 102, 217, 0.35), rgba(124, 58, 237, 0.35));
+            z-index: 1;
+            transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+        .poll-option-text {
+            position: relative;
+            z-index: 2;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: #f1f5f9;
+        }
+        .poll-option-stats {
+            position: relative;
+            z-index: 2;
+            font-size: 11px;
+            font-weight: 700;
+            color: #38bdf8;
+            font-family: ui-monospace, monospace;
+            white-space: nowrap;
+        }
+        .poll-modal-content {
+            background: #0f172a;
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            border-radius: 18px;
+            padding: 20px;
+            width: 90%;
+            max-width: 380px;
+            box-shadow: 0 10px 32px rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .poll-modal-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .poll-input-field {
+            width: 100%;
+            background: rgba(22, 33, 58, 0.8);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 10px;
+            padding: 8px 12px;
+            color: #ffffff;
+            font-size: 13.5px;
+            outline: none;
+            box-sizing: border-box;
+        }
+        .poll-input-field:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+        }
+        .poll-options-builder {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 180px;
+            overflow-y: auto;
+        }
+        .poll-add-opt-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+            color: #94a3b8;
+            padding: 6px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.15s ease;
+        }
+        .poll-add-opt-btn:hover {
+            border-color: #38bdf8;
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.1);
+        }
+        .poll-launch-btn {
+            background: linear-gradient(135deg, #e066d9 0%, #7c3aed 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 10px;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(224, 102, 217, 0.35);
+            transition: transform 0.12s ease;
+        }
+        .poll-launch-btn:hover {
+            transform: scale(1.02);
+        }
+
+        /* 7. GIFS & STICKERS PICKER EXTENSION */
+        .picker-tabs-row {
+            display: flex;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 8px;
+        }
+        .picker-tab {
+            flex: 1;
+            padding: 8px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: #94a3b8;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.15s ease;
+        }
+        .picker-tab.active {
+            color: #38bdf8;
+            border-bottom-color: #38bdf8;
+        }
+        .gif-search-wrap {
+            padding: 0 4px 8px 4px;
+        }
+        .gif-search-wrap input {
+            width: 100%;
+            background: rgba(22, 33, 58, 0.85);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 16px;
+            padding: 6px 12px;
+            color: #ffffff;
+            font-size: 12px;
+            outline: none;
+            box-sizing: border-box;
+        }
+        .gif-tags-scroll {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding: 2px 4px 8px 4px;
+            scrollbar-width: none;
+        }
+        .gif-tags-scroll::-webkit-scrollbar { display: none; }
+        .gif-tag {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 3px 8px;
+            font-size: 11px;
+            color: #cbd5e1;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .gif-tag:hover {
+            background: rgba(56, 189, 248, 0.25);
+            color: #38bdf8;
+        }
+        .gif-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            max-height: 230px;
+            overflow-y: auto;
+            padding: 4px;
+        }
+        .gif-item {
+            width: 100%;
+            height: 95px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        .gif-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+        }
+        .stickers-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            max-height: 230px;
+            overflow-y: auto;
+            padding: 4px;
+        }
+        .sticker-item {
+            width: 54px;
+            height: 54px;
+            object-fit: contain;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+            margin: auto;
+        }
+        .sticker-item:hover {
+            transform: scale(1.15);
+        }
+        .sticker-bubble {
+            background: transparent !important;
+            box-shadow: none !important;
+            padding: 2px !important;
+            border: none !important;
+        }
+        .sticker-bubble:after { display: none !important; }
+        .sticker-bubble:before { display: none !important; }
+        .sticker-img {
+            width: 110px;
+            height: 110px;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* 8. WALLPAPER SWITCHER MODAL */
+        .wallpaper-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            padding: 10px 0;
+        }
+        .wallpaper-card {
+            background: rgba(22, 33, 58, 0.7);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 8px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+        .wallpaper-card:hover {
+            border-color: #38bdf8;
+            transform: translateY(-2px);
+        }
+        .wallpaper-card.active {
+            border-color: #e066d9;
+            box-shadow: 0 0 12px rgba(224, 102, 217, 0.4);
+        }
+        .wallpaper-preview-thumb {
+            width: 100%;
+            height: 60px;
+            border-radius: 8px;
+        }
+        .wallpaper-title {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #f1f5f9;
+        }
     ]]></b:skin>
 </head>
 <body>
@@ -2212,6 +2795,8 @@
                 </div>
             </div>
             <div class="header-right">
+                <button class="header-action-btn search-btn" id="searchToggleBtn" onclick="toggleChatSearch()" title="Search in Chat">🔍</button>
+                <button class="header-action-btn wallpaper-btn" id="wallpaperBtn" onclick="openWallpaperModal()" title="Change Wallpaper">🎨</button>
                 <button class="header-action-btn share-btn" id="shareRoomBtn" onclick="shareRoomLink()" title="Share Room Link">
                     <svg class="header-btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="18" cy="5" r="3"></circle>
@@ -2232,6 +2817,30 @@
                     <span class="btn-text">Exit</span>
                 </button>
             </div>
+        </div>
+
+        <!-- FLOATING CHAT SEARCH BAR -->
+        <div id="chatSearchBar" class="chat-search-bar" style="display:none;">
+            <div class="search-input-wrap">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="chatSearchInput" placeholder="Search messages or files..." oninput="handleChatSearch(this.value)" onkeydown="if(event.key==='Enter') navigateSearchMatch(1); if(event.key==='Escape') toggleChatSearch(false);"/>
+                <span id="searchMatchCount" class="search-count">0/0</span>
+            </div>
+            <div class="search-actions">
+                <button type="button" class="search-nav-btn" onclick="navigateSearchMatch(-1)" title="Previous match">▲</button>
+                <button type="button" class="search-nav-btn" onclick="navigateSearchMatch(1)" title="Next match">▼</button>
+                <button type="button" class="search-close-btn" onclick="toggleChatSearch(false)" title="Close search">✕</button>
+            </div>
+        </div>
+
+        <!-- PINNED MESSAGE BANNER -->
+        <div id="pinnedMessageBar" class="pinned-message-bar" style="display:none;" onclick="scrollToPinnedMessage()">
+            <div class="pinned-icon">📌</div>
+            <div class="pinned-content">
+                <span class="pinned-label">PINNED MESSAGE</span>
+                <span id="pinnedText" class="pinned-text"></span>
+            </div>
+            <button type="button" class="pinned-close-btn" onclick="event.stopPropagation(); unpinMessage()" title="Unpin">✕</button>
         </div>
 
         <div id="messages">
@@ -2297,6 +2906,40 @@
                         <div class="attach-item-sub">Auto-packaged into ZIP (Max 50MB)</div>
                     </div>
                 </div>
+                <div class="attach-item" onclick="openCreatePollModal()">
+                    <span class="attach-item-icon">📊</span>
+                    <div class="attach-item-info">
+                        <div class="attach-item-title">Create Live Poll</div>
+                        <div class="attach-item-sub">Real-time voting &amp; live percentages</div>
+                    </div>
+                </div>
+                <div class="attach-item" onclick="triggerViewOnceUpload()">
+                    <span class="attach-item-icon">①</span>
+                    <div class="attach-item-info">
+                        <div class="attach-item-title">View Once Photo</div>
+                        <div class="attach-item-sub">Disappears after recipient views it once</div>
+                    </div>
+                </div>
+                <div class="attach-item" onclick="cycleBurnerTimer()">
+                    <span class="attach-item-icon">⏱️</span>
+                    <div class="attach-item-info">
+                        <div class="attach-item-title">Burner Messages</div>
+                        <div class="attach-item-sub" id="attachBurnerStatus">Auto-deletes messages (Currently Off)</div>
+                    </div>
+                </div>
+                <div class="attach-item" onclick="openWallpaperModal()">
+                    <span class="attach-item-icon">🎨</span>
+                    <div class="attach-item-info">
+                        <div class="attach-item-title">Chat Wallpaper</div>
+                        <div class="attach-item-sub">OLED Black, Cyberpunk Neon, Nebula, etc.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SELF-DESTRUCT BURNER BAR INDICATOR -->
+            <div id="burnerBarIndicator" class="burner-bar-indicator" style="display:none;">
+                <span>🔥 <strong>Burner Mode:</strong> Self-destruct in <strong id="burnerDurationLabel">30s</strong></span>
+                <span style="font-size:10px; cursor:pointer; text-decoration:underline;" onclick="toggleBurnerMode(0)">Turn Off</span>
             </div>
 
             <div class="footer">
@@ -2324,7 +2967,32 @@
                 <div class="emoji-search">
                     <input type="text" id="emojiSearchInput" placeholder="🔍 Search Emojis..." oninput="filterEmojis()"/>
                 </div>
-                <div class="emoji-grid" id="emojiGridContainer"></div>
+                <div class="picker-tabs-row">
+                    <div class="picker-tab active" id="tabEmojis" onclick="switchPickerTab('emojis')">😀 Emojis</div>
+                    <div class="picker-tab" id="tabGifs" onclick="switchPickerTab('gifs')">🎬 GIFs</div>
+                    <div class="picker-tab" id="tabStickers" onclick="switchPickerTab('stickers')">✨ Stickers</div>
+                </div>
+                <div id="pickerSectionEmojis">
+                    <div class="emoji-grid" id="emojiGridContainer"></div>
+                </div>
+                <div id="pickerSectionGifs" style="display:none;">
+                    <div class="gif-search-wrap">
+                        <input type="text" id="gifSearchInput" placeholder="Search curated GIFs..." oninput="searchGifs(this.value)"/>
+                    </div>
+                    <div class="gif-tags-scroll">
+                        <span class="gif-tag" onclick="filterGifCategory('laugh')">😂 Laugh</span>
+                        <span class="gif-tag" onclick="filterGifCategory('dance')">💃 Dance</span>
+                        <span class="gif-tag" onclick="filterGifCategory('wow')">😲 Wow</span>
+                        <span class="gif-tag" onclick="filterGifCategory('cat')">🐱 Cats</span>
+                        <span class="gif-tag" onclick="filterGifCategory('love')">❤️ Love</span>
+                        <span class="gif-tag" onclick="filterGifCategory('party')">🎉 Party</span>
+                        <span class="gif-tag" onclick="filterGifCategory('bye')">👋 Bye</span>
+                    </div>
+                    <div class="gif-grid" id="gifGridContainer"></div>
+                </div>
+                <div id="pickerSectionStickers" style="display:none;">
+                    <div class="stickers-grid" id="stickersGridContainer"></div>
+                </div>
             </div>
         </div>
         <div id="activeUsersModal" class="menu-backdrop" style="display:none;" onclick="closeActiveUsersModal()">
@@ -2334,6 +3002,58 @@
                     <button class="active-users-close" onclick="closeActiveUsersModal()">✕</button>
                 </div>
                 <div class="active-users-list" id="activeUsersList"></div>
+            </div>
+        </div>
+
+        <!-- CREATE POLL MODAL -->
+        <div id="pollModal" class="menu-backdrop" style="display:none;" onclick="closeCreatePollModal()">
+            <div class="poll-modal-content" onclick="event.stopPropagation()">
+                <div class="poll-modal-title">
+                    <span>📊 Create Live Poll</span>
+                    <button type="button" class="active-users-close" onclick="closeCreatePollModal()">✕</button>
+                </div>
+                <input type="text" id="pollQuestionInput" class="poll-input-field" placeholder="Ask a question (e.g. Plan for tonight?)" maxlength="120"/>
+                <div class="poll-options-builder" id="pollOptionsContainer">
+                    <input type="text" class="poll-input-field poll-opt-input" placeholder="Option 1" maxlength="60"/>
+                    <input type="text" class="poll-input-field poll-opt-input" placeholder="Option 2" maxlength="60"/>
+                </div>
+                <button type="button" class="poll-add-opt-btn" onclick="addPollOptionRow()">+ Add Another Option</button>
+                <label style="font-size:12px; color:#cbd5e1; display:flex; align-items:center; gap:6px; cursor:pointer;">
+                    <input type="checkbox" id="pollMultiSelect"/> Allow voting for multiple="multiple" options
+                </label>
+                <button type="button" class="poll-launch-btn" onclick="submitCreatePoll()">🚀 Launch Poll</button>
+            </div>
+        </div>
+
+        <!-- CHAT WALLPAPER SWITCHER MODAL -->
+        <div id="wallpaperModal" class="menu-backdrop" style="display:none;" onclick="closeWallpaperModal()">
+            <div class="active-users-card" onclick="event.stopPropagation()" style="max-width:380px;">
+                <div class="active-users-header">
+                    <span>🎨 Choose Chat Wallpaper</span>
+                    <button type="button" class="active-users-close" onclick="closeWallpaperModal()">✕</button>
+                </div>
+                <div class="wallpaper-grid">
+                    <div class="wallpaper-card" onclick="setChatWallpaper('cyberpunk')" id="wpCard-cyberpunk">
+                        <div class="wallpaper-preview-thumb" style="background:#070b14; border:1px solid #7c3aed;"></div>
+                        <span class="wallpaper-title">Cyberpunk Neon</span>
+                    </div>
+                    <div class="wallpaper-card" onclick="setChatWallpaper('oled')" id="wpCard-oled">
+                        <div class="wallpaper-preview-thumb" style="background:#000000; border:1px solid #333;"></div>
+                        <span class="wallpaper-title">Pure OLED Black</span>
+                    </div>
+                    <div class="wallpaper-card" onclick="setChatWallpaper('nebula')" id="wpCard-nebula">
+                        <div class="wallpaper-preview-thumb" style="background:radial-gradient(circle at 20% 20%, #e066d9, #060814); border:1px solid #38bdf8;"></div>
+                        <span class="wallpaper-title">Cosmic Nebula</span>
+                    </div>
+                    <div class="wallpaper-card" onclick="setChatWallpaper('midnight')" id="wpCard-midnight">
+                        <div class="wallpaper-preview-thumb" style="background:#040918; border:1px solid #2563eb;"></div>
+                        <span class="wallpaper-title">Electric Midnight</span>
+                    </div>
+                    <div class="wallpaper-card" onclick="setChatWallpaper('whatsapp')" id="wpCard-whatsapp">
+                        <div class="wallpaper-preview-thumb" style="background:#0b141a; border:1px solid #1f2c34;"></div>
+                        <span class="wallpaper-title">Classic Dark</span>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -3666,19 +4386,54 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
                 `;
             }
 
-            if (msg.text && msg.text.trim() !== "") {
+            // A. LIVE POLL MESSAGE TYPE
+            if (msg.type === "poll") {
+                const totalVotes = Object.values(msg.votes || {}).reduce((acc, optVotes) => acc + Object.keys(optVotes || {}).length, 0);
+                const userKey = sanitizeUserKey(username);
+                let optionsHtml = "";
+                (msg.options || []).forEach((optText, optIdx) => {
+                    const optVotes = Object.keys((msg.votes && msg.votes[optIdx]) || {}).length;
+                    const percent = totalVotes > 0 ? Math.round((optVotes / totalVotes) * 100) : 0;
+                    const hasVotedThis = (msg.votes && msg.votes[optIdx] && msg.votes[optIdx][userKey]);
+                    optionsHtml += `
+                        <div class="poll-option-row ${hasVotedThis ? 'voted' : ''}" onclick="window.voteOnPoll('${dataKey}', ${optIdx}, ${msg.allowMultiple ? 'true' : 'false'})">
+                            <div class="poll-progress-bar" style="width: ${percent}%;"></div>
+                            <span class="poll-option-text">${hasVotedThis ? '✓ ' : ''}${safe(optText)}</span>
+                            <span class="poll-option-stats">${optVotes} (${percent}%)</span>
+                        </div>
+                    `;
+                });
                 innerHTMLContent += `
-                    <div class="msg-content-wrap">
-                        <span class="text">${formatMessageText(msg.text)}</span>
-                        <span class="msg-status-wrap">
+                    <div class="poll-card">
+                        <div class="poll-question">📊 ${safe(msg.question)}</div>
+                        <div class="poll-meta">${msg.allowMultiple ? 'Multiple votes allowed' : 'Single vote'} • ${totalVotes} total votes</div>
+                        <div class="poll-options-list">${optionsHtml}</div>
+                        <div class="msg-status-wrap media-meta">
                             <span class="time">${msg.time || ""}</span>
                             ${tickHTML}
-                        </span>
+                        </div>
                     </div>
                 `;
             }
 
-            if (msg.image) {
+            // B. VIEW ONCE MEDIA TYPE
+            if (msg.isViewOnce) {
+                const viewedKey = `viewonce_${dataKey}_${username}`;
+                const isOpened = !!localStorage.getItem(viewedKey) || (msg.viewedBy && msg.viewedBy[sanitizeUserKey(username)]);
+                innerHTMLContent += `
+                    <div class="view-once-card ${isOpened ? 'opened' : ''}" id="viewonce-card-${dataKey}" onclick="window.openViewOnceMedia('${dataKey}', '${msg.image || msg.fileUrl}')">
+                        <span class="view-once-badge ${isOpened ? 'opened' : ''}">①</span>
+                        <div class="view-once-info">
+                            <span class="view-once-title">${isOpened ? 'Photo Opened' : 'View Once Photo'}</span>
+                            <span class="view-once-sub">${isOpened ? 'Unavailable' : 'Tap to view once'}</span>
+                        </div>
+                    </div>
+                    <div class="msg-status-wrap media-meta">
+                        <span class="time">${msg.time || ""}</span>
+                        ${tickHTML}
+                    </div>
+                `;
+            } else if (msg.image) {
                 innerHTMLContent += `
                 <div class="image-container-box">
                     <img src="${msg.image}" class="chat-loaded-img" alt="Photo" onerror="this.style.display='none'; this.parentElement.innerText='⚠️ Could not load image';">
@@ -3687,6 +4442,50 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
                     <span class="time">${msg.time || ""}</span>
                     ${tickHTML}
                 </div>`;
+            }
+
+            // C. STICKER MESSAGE TYPE
+            if (msg.type === "sticker") {
+                bubble.classList.add("sticker-bubble");
+                innerHTMLContent += `
+                    <img src="${msg.fileUrl}" class="sticker-img" alt="Sticker">
+                    <div class="msg-status-wrap media-meta" style="position:absolute; bottom:2px; right:4px;">
+                        <span class="time">${msg.time || ""}</span>
+                        ${tickHTML}
+                    </div>
+                `;
+            }
+
+            // D. GIF MESSAGE TYPE
+            if (msg.type === "gif") {
+                innerHTMLContent += `
+                    <div class="image-container-box">
+                        <img src="${msg.fileUrl}" class="chat-loaded-img" alt="GIF" style="border-radius:10px; max-width:240px; display:block;">
+                    </div>
+                    <div class="msg-status-wrap media-meta">
+                        <span class="time">${msg.time || ""}</span>
+                        ${tickHTML}
+                    </div>
+                `;
+            }
+
+            // E. REGULAR TEXT MESSAGE (WITH BURNER FLAME CHIP IF ACTIVE)
+            if (msg.text && msg.text.trim() !== "" && !msg.type) {
+                let burnerChip = "";
+                if (msg.expiresAt) {
+                    const remaining = Math.max(0, Math.round((msg.expiresAt - Date.now()) / 1000));
+                    burnerChip = `<span class="burner-chip burner-chip-${dataKey}">🔥 ${remaining}s</span>`;
+                }
+                innerHTMLContent += `
+                    <div class="msg-content-wrap">
+                        <span class="text">${formatMessageText(msg.text)}</span>
+                        ${burnerChip}
+                        <span class="msg-status-wrap">
+                            <span class="time">${msg.time || ""}</span>
+                            ${tickHTML}
+                        </span>
+                    </div>
+                `;
             }
 
             if (msg.audio) {
@@ -3791,6 +4590,10 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
             setupSwipeToReply(wrap, msg.name, msg.text, dataKey, false);
         }
 
+        if (msg.expiresAt && !msg.isDeleted) {
+            initBurnerCountdown(wrap, dataKey, msg.expiresAt);
+        }
+
         return wrap;
     }
 
@@ -3841,6 +4644,591 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
         if (d.toDateString() === yesterday.toDateString()) return "Yesterday";
         return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
     }
+
+
+    // ========================================================
+    // CHATBHARO POWER SUITE: 8 NEXT-GEN EXTENSIONS
+    // ========================================================
+
+    // 1. WEB AUDIO API SYNTHESIZER (SWOOSH & POP)
+    const AudioEngine = {
+        ctx: null,
+        init() {
+            if (!this.ctx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) this.ctx = new AudioCtx();
+            }
+            if (this.ctx && this.ctx.state === 'suspended') {
+                this.ctx.resume().catch(() => {});
+            }
+        },
+        playSendSwoosh() {
+            if (!soundEnabled) return;
+            try {
+                this.init();
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(320, now);
+                osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
+                osc.frequency.exponentialRampToValueAtTime(400, now + 0.16);
+                gain.gain.setValueAtTime(0.01, now);
+                gain.gain.linearRampToValueAtTime(0.18, now + 0.04);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.19);
+            } catch(e) {}
+        },
+        playReceivePop() {
+            if (!soundEnabled) return;
+            try {
+                this.init();
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(600, now);
+                osc.frequency.exponentialRampToValueAtTime(1250, now + 0.03);
+                osc.frequency.exponentialRampToValueAtTime(300, now + 0.09);
+                gain.gain.setValueAtTime(0.22, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.11);
+            } catch(e) {}
+        }
+    };
+    window.AudioEngine = AudioEngine;
+
+    // Helper: Escape regex
+    function escapeRegExp(string) {
+        return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+    // Helper: Sanitize User Key for Firebase paths
+    function sanitizeUserKey(u) {
+        return (u || "anon").replace(/[.#$\[\]]/g, "_");
+    }
+
+    // 2. CHAT WALLPAPER SWITCHER
+    window.openWallpaperModal = () => {
+        const m = document.getElementById("wallpaperModal");
+        if (m) m.style.display = "flex";
+        const menu = document.getElementById("attachMenu");
+        if (menu) menu.style.display = "none";
+        const saved = localStorage.getItem("chatbharo_wallpaper") || "cyberpunk";
+        highlightActiveWallpaperCard(saved);
+    };
+    window.closeWallpaperModal = () => {
+        const m = document.getElementById("wallpaperModal");
+        if (m) m.style.display = "none";
+    };
+    window.setChatWallpaper = (theme) => {
+        const msgEl = document.getElementById("messages");
+        if (!msgEl) return;
+        msgEl.classList.remove("wallpaper-cyberpunk", "wallpaper-oled", "wallpaper-nebula", "wallpaper-midnight", "wallpaper-whatsapp");
+        msgEl.classList.add("wallpaper-" + theme);
+        localStorage.setItem("chatbharo_wallpaper", theme);
+        highlightActiveWallpaperCard(theme);
+        if (window.showToast) window.showToast("Wallpaper applied: " + theme.toUpperCase(), "🎨");
+        window.closeWallpaperModal();
+    };
+    function highlightActiveWallpaperCard(theme) {
+        document.querySelectorAll(".wallpaper-card").forEach(c => c.classList.remove("active"));
+        const card = document.getElementById("wpCard-" + theme);
+        if (card) card.classList.add("active");
+    }
+    (function initSavedWallpaper() {
+        const saved = localStorage.getItem("chatbharo_wallpaper") || "cyberpunk";
+        const msgEl = document.getElementById("messages");
+        if (msgEl) msgEl.classList.add("wallpaper-" + saved);
+    })();
+
+    // 3. CHAT SEARCH
+    let searchMatches = [];
+    let currentMatchIndex = -1;
+    window.toggleChatSearch = (forceState) => {
+        const bar = document.getElementById("chatSearchBar");
+        if (!bar) return;
+        const isOpen = bar.style.display !== "none" && bar.style.display !== "";
+        const shouldOpen = (forceState !== undefined) ? forceState : !isOpen;
+        bar.style.display = shouldOpen ? "flex" : "none";
+        if (shouldOpen) {
+            const inp = document.getElementById("chatSearchInput");
+            if (inp) { inp.value = ""; inp.focus(); }
+            searchMatches = [];
+            currentMatchIndex = -1;
+            updateSearchCounter();
+        } else {
+            clearSearchHighlights();
+        }
+    };
+    window.handleChatSearch = (query) => {
+        clearSearchHighlights();
+        searchMatches = [];
+        currentMatchIndex = -1;
+        const q = query.trim().toLowerCase();
+        if (!q) {
+            updateSearchCounter();
+            return;
+        }
+        const bubbles = document.querySelectorAll("#messages .msg");
+        bubbles.forEach(bubble => {
+            const textNode = bubble.querySelector(".text");
+            if (!textNode) return;
+            const origText = textNode.textContent;
+            const lower = origText.toLowerCase();
+            if (lower.includes(q)) {
+                const regex = new RegExp(`(${escapeRegExp(q)})`, "gi");
+                textNode.innerHTML = safe(origText).replace(regex, '<mark class="search-highlight">$1</mark>');
+                const marks = textNode.querySelectorAll("mark.search-highlight");
+                marks.forEach(m => searchMatches.push(m));
+            }
+        });
+        if (searchMatches.length > 0) {
+            currentMatchIndex = searchMatches.length - 1;
+            highlightCurrentMatch();
+        }
+        updateSearchCounter();
+    };
+    window.navigateSearchMatch = (dir) => {
+        if (searchMatches.length === 0) return;
+        currentMatchIndex += dir;
+        if (currentMatchIndex < 0) currentMatchIndex = searchMatches.length - 1;
+        if (currentMatchIndex >= searchMatches.length) currentMatchIndex = 0;
+        highlightCurrentMatch();
+        updateSearchCounter();
+    };
+    function highlightCurrentMatch() {
+        searchMatches.forEach(m => m.classList.remove("active-match"));
+        if (searchMatches[currentMatchIndex]) {
+            const active = searchMatches[currentMatchIndex];
+            active.classList.add("active-match");
+            active.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+    }
+    function clearSearchHighlights() {
+        document.querySelectorAll("mark.search-highlight").forEach(m => {
+            const parent = m.parentNode;
+            if (parent) parent.replaceChild(document.createTextNode(m.textContent), m);
+        });
+        searchMatches = [];
+        currentMatchIndex = -1;
+    }
+    function updateSearchCounter() {
+        const counter = document.getElementById("searchMatchCount");
+        if (!counter) return;
+        if (searchMatches.length === 0) {
+            counter.innerText = "0/0";
+        } else {
+            counter.innerText = `${currentMatchIndex + 1}/${searchMatches.length}`;
+        }
+    }
+
+    // 4. PINNED MESSAGES
+    window.pinMessage = (key, name, text) => {
+        if (!currentRoom) return;
+        set(ref(db, "rooms/" + currentRoom + "/pinned"), {
+            id: key,
+            name: name || "User",
+            text: (text || "Message").slice(0, 100),
+            time: Date.now()
+        }).then(() => {
+            if (window.showToast) window.showToast("Message pinned to top! 📌", "📌");
+        }).catch(e => console.error(e));
+    };
+    window.unpinMessage = () => {
+        if (!currentRoom) return;
+        remove(ref(db, "rooms/" + currentRoom + "/pinned")).then(() => {
+            if (window.showToast) window.showToast("Message unpinned", "📌");
+        }).catch(e => console.error(e));
+    };
+    window.scrollToPinnedMessage = () => {
+        const bar = document.getElementById("pinnedMessageBar");
+        const msgId = bar ? bar.getAttribute("data-msg-id") : null;
+        if (msgId) {
+            const el = document.getElementById("msg-" + msgId);
+            if (el) {
+                el.scrollIntoView({ behavior: "smooth", block: "center" });
+                const b = el.querySelector(".msg");
+                if (b) {
+                    b.classList.add("highlight-msg");
+                    setTimeout(() => b.classList.remove("highlight-msg"), 2500);
+                }
+            } else {
+                if (window.showToast) window.showToast("Pinned message is further up, click Load Older", "ℹ️");
+            }
+        }
+    };
+    function listenPinnedMessage() {
+        if (!currentRoom) return;
+        onValue(ref(db, "rooms/" + currentRoom + "/pinned"), snapshot => {
+            const p = snapshot.val();
+            const bar = document.getElementById("pinnedMessageBar");
+            const txtEl = document.getElementById("pinnedText");
+            if (!bar || !txtEl) return;
+            if (p && p.id) {
+                bar.style.display = "flex";
+                bar.setAttribute("data-msg-id", p.id);
+                txtEl.innerText = `${p.name}: ${p.text}`;
+            } else {
+                bar.style.display = "none";
+                bar.removeAttribute("data-msg-id");
+            }
+        });
+    }
+
+    // 5. SELF-DESTRUCT BURNER TIMER
+    let currentBurnerSeconds = 0;
+    const burnerPresets = [0, 10, 30, 60, 300, 3600];
+    window.cycleBurnerTimer = () => {
+        const currIdx = burnerPresets.indexOf(currentBurnerSeconds);
+        const nextIdx = (currIdx + 1) % burnerPresets.length;
+        window.toggleBurnerMode(burnerPresets[nextIdx]);
+        const menu = document.getElementById("attachMenu");
+        if (menu) menu.style.display = "none";
+    };
+    window.toggleBurnerMode = (seconds) => {
+        currentBurnerSeconds = seconds;
+        const bar = document.getElementById("burnerBarIndicator");
+        const label = document.getElementById("burnerDurationLabel");
+        const attachStatus = document.getElementById("attachBurnerStatus");
+        if (!seconds || seconds <= 0) {
+            currentBurnerSeconds = 0;
+            if (bar) bar.style.display = "none";
+            if (attachStatus) attachStatus.innerText = "Auto-deletes messages (Currently Off)";
+            if (window.showToast) window.showToast("Burner Mode turned Off", "⏱️");
+        } else {
+            const text = seconds < 60 ? `${seconds}s` : `${Math.round(seconds/60)}m`;
+            if (bar) bar.style.display = "flex";
+            if (label) label.innerText = text;
+            if (attachStatus) attachStatus.innerText = `Active (${text})`;
+            if (window.showToast) window.showToast(`🔥 Burner Mode ON: Self-destructs in ${text}`, "🔥");
+        }
+    };
+    function initBurnerCountdown(wrapEl, msgKey, expiresAt) {
+        if (!expiresAt) return;
+        const checkInterval = setInterval(() => {
+            const remaining = Math.round((expiresAt - Date.now()) / 1000);
+            const chip = wrapEl.querySelector(`.burner-chip-${msgKey}`);
+            if (remaining <= 0) {
+                clearInterval(checkInterval);
+                wrapEl.classList.add("disintegrate-out");
+                setTimeout(() => {
+                    if (wrapEl.parentNode) wrapEl.parentNode.removeChild(wrapEl);
+                    if (currentRoom) remove(ref(db, "rooms/" + currentRoom + "/messages/" + msgKey)).catch(() => {});
+                }, 400);
+            } else if (chip) {
+                chip.innerText = `🔥 ${remaining}s`;
+            }
+        }, 1000);
+    }
+
+    // 6. VIEW ONCE MEDIA
+    window.isNextUploadViewOnce = false;
+    window.triggerViewOnceUpload = () => {
+        window.isNextUploadViewOnce = true;
+        const menu = document.getElementById("attachMenu");
+        if (menu) menu.style.display = "none";
+        const imgInput = document.getElementById("imageInput");
+        if (imgInput) imgInput.click();
+    };
+    window.openViewOnceMedia = async (key, url) => {
+        const viewedKey = `viewonce_${key}_${username}`;
+        if (localStorage.getItem(viewedKey)) {
+            if (window.showToast) window.showToast("This photo has already been opened!", "⚠️");
+            return;
+        }
+        localStorage.setItem(viewedKey, "true");
+        if (currentRoom) {
+            set(ref(db, `rooms/${currentRoom}/messages/${key}/viewedBy/${sanitizeUserKey(username)}`), Date.now()).catch(() => {});
+        }
+        window.openImageViewer(url);
+        const card = document.getElementById(`viewonce-card-${key}`);
+        if (card) {
+            card.classList.add("opened");
+            const title = card.querySelector(".view-once-title");
+            if (title) title.innerText = "Photo Opened";
+            const badge = card.querySelector(".view-once-badge");
+            if (badge) badge.classList.add("opened");
+            const sub = card.querySelector(".view-once-sub");
+            if (sub) sub.innerText = "Unavailable";
+        }
+    };
+
+    // 7. LIVE POLLS & VOTING
+    window.openCreatePollModal = () => {
+        const m = document.getElementById("pollModal");
+        if (m) m.style.display = "flex";
+        const menu = document.getElementById("attachMenu");
+        if (menu) menu.style.display = "none";
+        const q = document.getElementById("pollQuestionInput");
+        if (q) { q.value = ""; q.focus(); }
+    };
+    window.closeCreatePollModal = () => {
+        const m = document.getElementById("pollModal");
+        if (m) m.style.display = "none";
+    };
+    window.addPollOptionRow = () => {
+        const container = document.getElementById("pollOptionsContainer");
+        if (!container) return;
+        const count = container.querySelectorAll(".poll-opt-input").length;
+        if (count >= 5) {
+            if (window.showToast) window.showToast("Maximum 5 poll options allowed!", "ℹ️");
+            return;
+        }
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "poll-input-field poll-opt-input";
+        input.placeholder = `Option ${count + 1}`;
+        input.maxLength = 60;
+        container.appendChild(input);
+        input.focus();
+    };
+    window.submitCreatePoll = async () => {
+        const qInput = document.getElementById("pollQuestionInput");
+        const question = qInput ? qInput.value.trim() : "";
+        if (!question) {
+            if (window.showToast) window.showToast("Please enter a poll question!", "⚠️");
+            return;
+        }
+        const optInputs = document.querySelectorAll("#pollOptionsContainer .poll-opt-input");
+        const options = [];
+        optInputs.forEach(inp => {
+            const val = inp.value.trim();
+            if (val) options.push(val);
+        });
+        if (options.length < 2) {
+            if (window.showToast) window.showToast("Please enter at least 2 options!", "⚠️");
+            return;
+        }
+        const allowMultiple = document.getElementById("pollMultiSelect").checked;
+        if (!currentRoom) return;
+        const pollData = {
+            type: "poll",
+            question: question,
+            options: options,
+            allowMultiple: allowMultiple,
+            votes: {},
+            name: username,
+            senderId: myId,
+            time: getTime(),
+            timestamp: Date.now(),
+            status: 'sent',
+            seenBy: { [myId]: Date.now() },
+            deliveredTo: { [myId]: Date.now() },
+            isDeleted: false,
+            deletedBy: ""
+        };
+        try {
+            await push(ref(db, "rooms/" + currentRoom + "/messages"), pollData);
+            if (window.AudioEngine) window.AudioEngine.playSendSwoosh();
+            window.closeCreatePollModal();
+            if (window.showToast) window.showToast("Live poll launched! 📊", "📊");
+        } catch(e) {
+            if (window.showToast) window.showToast("Failed to launch poll", "⚠️");
+        }
+    };
+    window.voteOnPoll = async (msgKey, optIdx, allowMultiple) => {
+        if (!currentRoom || !username) return;
+        const userKey = sanitizeUserKey(username);
+        try {
+            const votesSnap = await get(ref(db, `rooms/${currentRoom}/messages/${msgKey}/votes`));
+            let votes = votesSnap.val() || {};
+            const alreadyVotedThis = votes[optIdx] && votes[optIdx][userKey];
+
+            if (!allowMultiple) {
+                for (const idx in votes) {
+                    if (votes[idx] && votes[idx][userKey]) {
+                        delete votes[idx][userKey];
+                    }
+                }
+            }
+            if (!votes[optIdx]) votes[optIdx] = {};
+            if (alreadyVotedThis) {
+                delete votes[optIdx][userKey];
+            } else {
+                votes[optIdx][userKey] = true;
+            }
+            await set(ref(db, `rooms/${currentRoom}/messages/${msgKey}/votes`), votes);
+        } catch(e) {
+            console.error("Poll vote failed:", e);
+        }
+    };
+
+    // 8. GIFS & STICKERS
+    const curatedGifs = {
+        laugh: [
+            "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpucjNycHl2YnY1Y2pvY2pqeXdyOGNvdzB1YjRhYXZpYnR2ZWJ2eiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/10JhviFuU2BQZ2/giphy.gif",
+            "https://media.giphy.com/media/26n6Gx9moCgs1qxxt/giphy.gif",
+            "https://media.giphy.com/media/Q7ozWVYCR0nyW2rvPW/giphy.gif"
+        ],
+        dance: [
+            "https://media.giphy.com/media/blSTtZehjAZ8I/giphy.gif",
+            "https://media.giphy.com/media/13Y6LAZJqRspI4/giphy.gif",
+            "https://media.giphy.com/media/mKMGLhoD8L4yc/giphy.gif"
+        ],
+        wow: [
+            "https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif",
+            "https://media.giphy.com/media/5VKbvrjxpVJCM/giphy.gif",
+            "https://media.giphy.com/media/xT0xeJpnrWC4XWblEk/giphy.gif"
+        ],
+        cat: [
+            "https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif",
+            "https://media.giphy.com/media/mlvseq9yvZhba/giphy.gif",
+            "https://media.giphy.com/media/yFQ0ywscgobJK/giphy.gif"
+        ],
+        love: [
+            "https://media.giphy.com/media/M90mJvfWfd5mbUuULX/giphy.gif",
+            "https://media.giphy.com/media/R6gVNROjZa40JYg305/giphy.gif",
+            "https://media.giphy.com/media/l4pTdcifPZLpDjL1e/giphy.gif"
+        ],
+        party: [
+            "https://media.giphy.com/media/artj92V8o75VPL7AeQ/giphy.gif",
+            "https://media.giphy.com/media/IwAZ6dvvvaNN6/giphy.gif",
+            "https://media.giphy.com/media/DhstvI3CH03yOTXRdC/giphy.gif"
+        ],
+        bye: [
+            "https://media.giphy.com/media/m9eG1qVjvNINHgtgK9/giphy.gif",
+            "https://media.giphy.com/media/3o7btPCcdNniyf0ArS/giphy.gif",
+            "https://media.giphy.com/media/l0Iy69RBwtdmvwkIo/giphy.gif"
+        ]
+    };
+    const curatedStickers = [
+        "https://cdn-icons-png.flaticon.com/512/4712/4712038.png",
+        "https://cdn-icons-png.flaticon.com/512/4712/4712109.png",
+        "https://cdn-icons-png.flaticon.com/512/9437/9437513.png",
+        "https://cdn-icons-png.flaticon.com/512/9437/9437535.png",
+        "https://cdn-icons-png.flaticon.com/512/1786/1786608.png",
+        "https://cdn-icons-png.flaticon.com/512/742/742751.png",
+        "https://cdn-icons-png.flaticon.com/512/742/742752.png",
+        "https://cdn-icons-png.flaticon.com/512/742/742923.png"
+    ];
+    window.switchPickerTab = (tab) => {
+        document.querySelectorAll(".picker-tab").forEach(t => t.classList.remove("active"));
+        const tabE = document.getElementById("tabEmojis");
+        const tabG = document.getElementById("tabGifs");
+        const tabS = document.getElementById("tabStickers");
+        if (tabE) tabE.classList.toggle("active", tab === "emojis");
+        if (tabG) tabG.classList.toggle("active", tab === "gifs");
+        if (tabS) tabS.classList.toggle("active", tab === "stickers");
+        const pE = document.getElementById("pickerSectionEmojis");
+        const pG = document.getElementById("pickerSectionGifs");
+        const pS = document.getElementById("pickerSectionStickers");
+        if (pE) pE.style.display = (tab === "emojis") ? "block" : "none";
+        if (pG) pG.style.display = (tab === "gifs") ? "block" : "none";
+        if (pS) pS.style.display = (tab === "stickers") ? "block" : "none";
+        if (tab === "gifs") loadDefaultGifs();
+        if (tab === "stickers") loadDefaultStickers();
+    };
+    function loadDefaultGifs() {
+        filterGifCategory('laugh');
+    }
+    window.filterGifCategory = (cat) => {
+        const grid = document.getElementById("gifGridContainer");
+        if (!grid) return;
+        grid.innerHTML = "";
+        const urls = curatedGifs[cat] || curatedGifs.laugh;
+        urls.forEach(url => {
+            const img = document.createElement("img");
+            img.className = "gif-item";
+            img.src = url;
+            img.loading = "lazy";
+            img.onclick = () => window.sendGif(url);
+            grid.appendChild(img);
+        });
+    };
+    window.searchGifs = (query) => {
+        const q = query.trim().toLowerCase();
+        if (!q) { loadDefaultGifs(); return; }
+        const grid = document.getElementById("gifGridContainer");
+        if (!grid) return;
+        grid.innerHTML = "";
+        let matched = [];
+        for (const cat in curatedGifs) {
+            if (cat.includes(q)) {
+                matched = matched.concat(curatedGifs[cat]);
+            }
+        }
+        if (matched.length === 0) {
+            matched = curatedGifs.laugh.concat(curatedGifs.dance);
+        }
+        matched.forEach(url => {
+            const img = document.createElement("img");
+            img.className = "gif-item";
+            img.src = url;
+            img.loading = "lazy";
+            img.onclick = () => window.sendGif(url);
+            grid.appendChild(img);
+        });
+    };
+    function loadDefaultStickers() {
+        const grid = document.getElementById("stickersGridContainer");
+        if (!grid || grid.children.length > 0) return;
+        grid.innerHTML = "";
+        curatedStickers.forEach(url => {
+            const img = document.createElement("img");
+            img.className = "sticker-item";
+            img.src = url;
+            img.loading = "lazy";
+            img.onclick = () => window.sendSticker(url);
+            grid.appendChild(img);
+        });
+    }
+    window.sendSticker = async (stickerUrl) => {
+        if (!currentRoom) return;
+        const msgData = {
+            type: "sticker",
+            fileUrl: stickerUrl,
+            name: username,
+            senderId: myId,
+            time: getTime(),
+            timestamp: Date.now(),
+            status: 'sent',
+            seenBy: { [myId]: Date.now() },
+            deliveredTo: { [myId]: Date.now() },
+            isDeleted: false,
+            deletedBy: ""
+        };
+        try {
+            await push(ref(db, "rooms/" + currentRoom + "/messages"), msgData);
+            if (window.AudioEngine) window.AudioEngine.playSendSwoosh();
+            const picker = document.getElementById("emojiPicker");
+            if (picker) picker.style.display = "none";
+        } catch(e) {
+            console.error(e);
+        }
+    };
+    window.sendGif = async (gifUrl) => {
+        if (!currentRoom) return;
+        const msgData = {
+            type: "gif",
+            fileUrl: gifUrl,
+            name: username,
+            senderId: myId,
+            time: getTime(),
+            timestamp: Date.now(),
+            status: 'sent',
+            seenBy: { [myId]: Date.now() },
+            deliveredTo: { [myId]: Date.now() },
+            isDeleted: false,
+            deletedBy: ""
+        };
+        try {
+            await push(ref(db, "rooms/" + currentRoom + "/messages"), msgData);
+            if (window.AudioEngine) window.AudioEngine.playSendSwoosh();
+            const picker = document.getElementById("emojiPicker");
+            if (picker) picker.style.display = "none";
+        } catch(e) {
+            console.error(e);
+        }
+    };
+
 
     function openChat(code, room, roomCreatedAt = null) {
         lastRenderedDate = null;
@@ -3893,6 +5281,8 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
             activeUsersCount = s.exists() ? Object.keys(s.val()).length : 0;
             document.getElementById("activeUsers").innerText = activeUsersCount;
         });
+
+        listenPinnedMessage();
 
         document.getElementById("messageInput").onkeydown = (e) => {
             if (e.key === "Enter" && !e.shiftKey) {
@@ -4323,7 +5713,11 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
             msgArea.appendChild(wrap);
 
             if (msg.name !== username) {
-                playNotificationSound();
+                if (window.AudioEngine) {
+                    window.AudioEngine.playReceivePop();
+                } else {
+                    playNotificationSound();
+                }
             }
 
             if (userIsNearBottom) {
@@ -4373,6 +5767,7 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
         try {
             if (files.length > 0) {
                 remove(ref(db, "rooms/" + currentRoom + "/typing/" + myId));
+            if (window.AudioEngine) window.AudioEngine.playSendSwoosh();
 
                 for (let i = 0; i < files.length; i++) {
                     sendBtn.innerText = `${i + 1}/${files.length} ⏳`;
@@ -4386,6 +5781,7 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
                         senderId: myId,
                         text: (i === 0) ? text : "",
                         image: photoData.url,
+                        isViewOnce: window.isNextUploadViewOnce ? true : false,
                         originalName: photoData.originalName,
                         time: getTime(),
                         timestamp: Date.now(),
@@ -4396,11 +5792,12 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
                         isDeleted: false,
                         deletedBy: ""
                     });
+                    window.isNextUploadViewOnce = false;
                     if (files.length > 1) await new Promise(r => setTimeout(r, 60));
                 }
                 update(ref(db, "rooms/" + currentRoom + "/info"), { lastActive: Date.now() }).catch(() => {});
             } else {
-                await push(roomRef, {
+                let msgPayload = {
                     name: username,
                     senderId: myId,
                     text: text,
@@ -4413,7 +5810,12 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
                     replyTo: replyPayload,
                     isDeleted: false,
                     deletedBy: ""
-                });
+                };
+                if (currentBurnerSeconds > 0) {
+                    msgPayload.ttl = currentBurnerSeconds;
+                    msgPayload.expiresAt = Date.now() + (currentBurnerSeconds * 1000);
+                }
+                await push(roomRef, msgPayload);
                 update(ref(db, "rooms/" + currentRoom + "/info"), { lastActive: Date.now() }).catch(() => {});
             }
             remove(ref(db, "rooms/" + currentRoom + "/typing/" + myId));
@@ -4458,6 +5860,16 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
         header.className = "menu-title-header";
         header.innerText = `Message Options (${msgName})`;
         menu.appendChild(header);
+
+        const pinItem = document.createElement("div");
+        pinItem.className = "menu-item";
+        pinItem.style.color = "#38bdf8";
+        pinItem.innerText = "📌 Pin Message to Top";
+        pinItem.onclick = () => {
+            window.pinMessage(msgKey, msgName, msgText);
+            removeMenu();
+        };
+        menu.appendChild(pinItem);
 
         let reactionRow = document.createElement("div");
         reactionRow.className = "menu-reaction-row";
