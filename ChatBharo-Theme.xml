@@ -602,6 +602,7 @@
             flex-direction: column;
             justify-content: center;
             min-width: 0;
+            overflow: hidden;
             gap: 3px;
         }
 
@@ -622,7 +623,13 @@
             align-items: center;
             gap: 5px;
             flex-wrap: nowrap;
+            max-width: 100%;
+            overflow-x: auto;
+            scrollbar-width: none;
             line-height: 1;
+        }
+        .room-meta-chips::-webkit-scrollbar {
+            display: none;
         }
 
         .meta-chip {
@@ -1415,8 +1422,13 @@
             min-height: 24px;
             max-height: 120px;
             overflow-y: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             box-sizing: border-box;
+        }
+        .input-pill-wrapper textarea::-webkit-scrollbar {
+            display: none;
         }
 
         .emoji-toggle-btn {
@@ -3271,7 +3283,7 @@
 <script type='module'>
 //<![CDATA[
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-    import { getDatabase, ref, push, set, get, update, onChildAdded, onChildChanged, onChildRemoved, onValue, remove, onDisconnect, query, limitToLast, endBefore } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
+    import { getDatabase, ref, push, set, get, update, onChildAdded, onChildChanged, onChildRemoved, onValue, remove, onDisconnect, query, orderByChild, limitToLast, endBefore } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
 
     /* FIREBASE CONFIGURATION */
     const firebaseConfig = {
@@ -3368,6 +3380,8 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
     }
 
     let oldestMessageKey = null;
+    let oldestMessageTs = null;
+    let useTimestampOrderQuery = true;
     let initialBatchLoaded = false;
     let initialCount = 0;
 
@@ -3742,7 +3756,9 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
         const oldScrollTop = msgArea.scrollTop;
 
         try {
-            const olderQuery = query(ref(db, "rooms/" + currentRoom + "/messages"), endBefore(oldestMessageKey), limitToLast(30));
+            const olderQuery = useTimestampOrderQuery
+                ? query(ref(db, "rooms/" + currentRoom + "/messages"), orderByChild("timestamp"), endBefore(oldestMessageTs || 0, oldestMessageKey), limitToLast(30))
+                : query(ref(db, "rooms/" + currentRoom + "/messages"), endBefore(oldestMessageKey), limitToLast(30));
             const snap = await get(olderQuery);
 
             if (snap.exists()) {
@@ -3752,38 +3768,30 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
                 });
 
                 if (msgs.length > 0) {
+                    msgs.sort((a, b) => {
+                        const ta = Number(a.val && a.val.timestamp) || 0;
+                        const tb = Number(b.val && b.val.timestamp) || 0;
+                        return ta !== tb ? ta - tb : a.key.localeCompare(b.key);
+                    });
                     oldestMessageKey = msgs[0].key;
+                    oldestMessageTs = Number(msgs[0].val && msgs[0].val.timestamp) || 0;
                     const anchorEl = msgArea.querySelector(".chat-security-banner") || document.getElementById("loadOlderContainer");
 
                     // Insert chronologically right after security banner
                     const frag = document.createDocumentFragment();
-                    let batchPrevDate = null;
                     msgs.forEach((item) => {
                         if (document.getElementById("msg-" + item.key)) return;
-                        const m = item.val();
+                        const m = item.val;
                         if (m && m.timestamp && (Date.now() - m.timestamp > TEN_DAYS_MS)) {
                             remove(ref(db, "rooms/" + currentRoom + "/messages/" + item.key)).catch(() => {});
                             return;
-                        }
-                        const dLabel = formatMessageDateLabel(m.timestamp || Date.now());
-                        if (dLabel !== batchPrevDate) {
-                            batchPrevDate = dLabel;
-                            const dateDiv = document.createElement("div");
-                            dateDiv.className = "date-divider";
-                            dateDiv.innerHTML = `<span>${dLabel}</span>`;
-                            frag.appendChild(dateDiv);
                         }
                         let wrap = renderMessageBubble(m, item.key);
                         frag.appendChild(wrap);
                     });
 
-                    // Remove duplicate first date-divider if it matches the existing top divider
-                    const nextDivider = anchorEl.nextElementSibling;
-                    if (nextDivider && nextDivider.classList.contains("date-divider") && batchPrevDate && nextDivider.innerText.trim().toUpperCase() === batchPrevDate.toUpperCase()) {
-                        nextDivider.remove();
-                    }
-
                     anchorEl.after(frag);
+                    rebuildDateDividers(msgArea);
 
                     // Restore exact scroll position instantly so chat doesn't jump
                     isProgrammaticScroll = true;
@@ -4595,6 +4603,8 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
             clearInterval(wrap._burnerInterval);
             wrap._burnerInterval = null;
         }
+        const wrapTs = Number(msg.timestamp) || 0;
+        wrap.setAttribute("data-ts", String(wrapTs));
         wrap.className = "msg-wrap " + (msg.name === username ? "me-wrap" : "other-wrap");
         wrap.style.transform = 'translateX(0px)';
 
@@ -4960,6 +4970,25 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
         if (d.toDateString() === today.toDateString()) return "Today";
         if (d.toDateString() === yesterday.toDateString()) return "Yesterday";
         return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function rebuildDateDividers(msgArea) {
+        if (!msgArea) return;
+        msgArea.querySelectorAll(".date-divider").forEach(el => el.remove());
+        let prevLabel = null;
+        const wraps = msgArea.querySelectorAll(".msg-wrap");
+        wraps.forEach((wrap) => {
+            const ts = Number(wrap.getAttribute("data-ts")) || Date.now();
+            const label = formatMessageDateLabel(ts);
+            if (label !== prevLabel) {
+                prevLabel = label;
+                const dateDiv = document.createElement("div");
+                dateDiv.className = "date-divider";
+                dateDiv.innerHTML = `<span>${label}</span>`;
+                msgArea.insertBefore(dateDiv, wrap);
+            }
+        });
+        lastRenderedDate = prevLabel;
     }
 
 
@@ -6111,10 +6140,12 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
         });
 
         oldestMessageKey = null;
+        oldestMessageTs = null;
+        useTimestampOrderQuery = true;
         initialCount = 0;
         document.getElementById("loadOlderContainer").style.display = "none";
 
-        const messagesQuery = query(ref(db, "rooms/" + code + "/messages"), limitToLast(50));
+        let messagesQuery = query(ref(db, "rooms/" + code + "/messages"), orderByChild("timestamp"), limitToLast(50));
 
         const appendMessageToChat = (msg, msgKey, playPopSound = false) => {
             if (!msg || document.getElementById("msg-" + msgKey)) return;
@@ -6144,18 +6175,38 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
                 }
             }
 
-            const msgDateLabel = formatMessageDateLabel(msg.timestamp || Date.now());
             const msgArea = document.getElementById("messages");
-            if (msgDateLabel !== lastRenderedDate) {
-                lastRenderedDate = msgDateLabel;
-                const dateDiv = document.createElement("div");
-                dateDiv.className = "date-divider";
-                dateDiv.innerHTML = `<span>${msgDateLabel}</span>`;
-                msgArea.appendChild(dateDiv);
-            }
+            const msgTs = Number(msg.timestamp) || Date.now();
+            const wraps = msgArea.querySelectorAll(".msg-wrap");
+            const lastWrapTs = wraps.length > 0 ? (Number(wraps[wraps.length - 1].getAttribute("data-ts")) || 0) : -1;
 
             let wrap = renderMessageBubble(msg, msgKey);
-            msgArea.appendChild(wrap);
+            if (wraps.length === 0 || msgTs >= lastWrapTs) {
+                const msgDateLabel = formatMessageDateLabel(msgTs);
+                if (msgDateLabel !== lastRenderedDate) {
+                    lastRenderedDate = msgDateLabel;
+                    const dateDiv = document.createElement("div");
+                    dateDiv.className = "date-divider";
+                    dateDiv.innerHTML = `<span>${msgDateLabel}</span>`;
+                    msgArea.appendChild(dateDiv);
+                }
+                msgArea.appendChild(wrap);
+            } else {
+                // Keep chronological order (oldest top -> newest bottom) if an older timestamp arrives out of sequence
+                let insertBeforeEl = null;
+                for (let i = 0; i < wraps.length; i++) {
+                    if ((Number(wraps[i].getAttribute("data-ts")) || 0) > msgTs) {
+                        insertBeforeEl = wraps[i];
+                        break;
+                    }
+                }
+                if (insertBeforeEl) {
+                    msgArea.insertBefore(wrap, insertBeforeEl);
+                } else {
+                    msgArea.appendChild(wrap);
+                }
+                rebuildDateDividers(msgArea);
+            }
 
             if (playPopSound && msg.name !== username) {
                 if (window.AudioEngine) {
@@ -6166,15 +6217,35 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
             }
         };
 
-        // 1. Load initial batch cleanly & snap directly to bottom without triggering scroll-away or 50 pop sounds
+        // 1. Load initial batch sorted chronologically (oldest date at top -> Today at bottom)
         try {
-            const initialSnap = await get(messagesQuery);
+            let initialSnap;
+            try {
+                initialSnap = await get(messagesQuery);
+            } catch (idxErr) {
+                useTimestampOrderQuery = false;
+                messagesQuery = query(ref(db, "rooms/" + code + "/messages"), limitToLast(50));
+                initialSnap = await get(messagesQuery);
+            }
             if (initialSnap.exists()) {
+                const initialMsgs = [];
                 initialSnap.forEach((child) => {
-                    if (!oldestMessageKey) oldestMessageKey = child.key;
-                    initialCount++;
-                    appendMessageToChat(child.val(), child.key, false);
+                    initialMsgs.push({ key: child.key, val: child.val() });
                 });
+                initialMsgs.sort((a, b) => {
+                    const ta = Number(a.val && a.val.timestamp) || 0;
+                    const tb = Number(b.val && b.val.timestamp) || 0;
+                    return ta !== tb ? ta - tb : a.key.localeCompare(b.key);
+                });
+                if (initialMsgs.length > 0) {
+                    oldestMessageKey = initialMsgs[0].key;
+                    oldestMessageTs = Number(initialMsgs[0].val && initialMsgs[0].val.timestamp) || 0;
+                }
+                initialMsgs.forEach((item) => {
+                    initialCount++;
+                    appendMessageToChat(item.val, item.key, false);
+                });
+                rebuildDateDividers(document.getElementById("messages"));
                 if (initialCount >= 50) {
                     document.getElementById("loadOlderContainer").style.display = "block";
                 }
@@ -6189,8 +6260,12 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
         // 2. Listen for newly incoming messages after initial batch
         onChildAdded(messagesQuery, (data) => {
             if (document.getElementById("msg-" + data.key)) return;
-            if (!oldestMessageKey) oldestMessageKey = data.key;
             const msg = data.val();
+            const msgTs = Number(msg && msg.timestamp) || 0;
+            if (!oldestMessageKey || (oldestMessageTs && msgTs && msgTs < oldestMessageTs)) {
+                oldestMessageKey = data.key;
+                oldestMessageTs = msgTs;
+            }
             appendMessageToChat(msg, data.key, true);
 
             if (userIsNearBottom || (msg && msg.name === username)) {
@@ -6220,7 +6295,9 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
                 if (targetWrap._burnerInterval) clearInterval(targetWrap._burnerInterval);
                 targetWrap.classList.add("disintegrate-out");
                 setTimeout(() => {
+                    const msgArea = document.getElementById("messages");
                     if (targetWrap.parentNode) targetWrap.parentNode.removeChild(targetWrap);
+                    rebuildDateDividers(msgArea);
                 }, 350);
             }
             if (activeReplyData && activeReplyData.key === data.key) {
