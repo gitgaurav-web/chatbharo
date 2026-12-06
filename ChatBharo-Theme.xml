@@ -820,6 +820,7 @@
         /* MESSAGE AREA - WHATSAPP DARK WALLPAPER & COMPACT SPACING */
         #messages {
             flex: 1;
+            min-height: 0;
             width: 100%;
             overflow-y: auto;
             overflow-x: hidden;
@@ -827,11 +828,14 @@
             display: flex;
             flex-direction: column;
             gap: 4px;
-            scroll-behavior: smooth;
             -webkit-overflow-scrolling: touch;
             background-color: #070b14;
             background-image: radial-gradient(rgba(139, 92, 246, 0.12) 1.5px, transparent 0);
             background-size: 24px 24px;
+        }
+        /* Push messages toward bottom like WhatsApp when chat has few messages */
+        .chat-security-banner {
+            margin-bottom: auto !important;
         }
 
         /* FLOATING SCROLL TO BOTTOM BUTTON */
@@ -936,6 +940,11 @@
             position: relative;
             user-select: none;
             box-shadow: 0 1px 1px rgba(0,0,0,0.22);
+        }
+        .msg::after {
+            content: "";
+            display: table;
+            clear: both;
         }
 
         /* MY MESSAGE (CHATBHARO LOGO BLUE-VIOLET GRADIENT) */
@@ -1489,12 +1498,19 @@
         #emojiPicker {
             display: none;
             width: 100%;
-            height: 240px;
+            height: min(300px, 44dvh);
             background: #06101f;
             border-top: 1px solid #14213d;
             flex-direction: column;
             overflow: hidden;
             transition: all 0.2s ease;
+        }
+        #pickerSectionEmojis, #pickerSectionGifs, #pickerSectionStickers {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
         }
         .emoji-header {
             padding: 8px 12px;
@@ -1936,27 +1952,7 @@
             cursor: pointer;
         }
 
-        /* MIC BUTTON IN FOOTER */
-        .mic-btn {
-            width: 44px;
-            height: 44px;
-            border: none;
-            border-radius: 50%;
-            background: #111c2d;
-            border: 1px solid #1d2d44;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 18px;
-            color: #a5b4fc;
-            cursor: pointer;
-            flex-shrink: 0;
-            transition: all 0.2s;
-        }
-        .mic-btn:hover {
-            background: #19273f;
-            color: white;
-        }
+
 
         /* CUSTOM AUDIO PLAYER IN CHAT */
         .audio-msg-player {
@@ -2098,27 +2094,6 @@
         }
 
 
-        /* DOCUMENT UPLOAD BUTTON */
-        .doc-upload-btn {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: #111c2d;
-            border: 1px solid #1d2d44;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 18px;
-            color: #a5b4fc;
-            cursor: pointer;
-            flex-shrink: 0;
-            transition: all 0.2s;
-            outline: none;
-        }
-        .doc-upload-btn:hover {
-            background: #19273f;
-            color: white;
-        }
         #docFileInput, #folderFileInput {
             display: none;
         }
@@ -2765,24 +2740,34 @@
             cursor: pointer;
             transition: background 0.15s;
         }
-        .gif-tag:hover {
-            background: rgba(56, 189, 248, 0.25);
+        .gif-tag:hover, .gif-tag.active {
+            background: rgba(56, 189, 248, 0.28);
             color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+        }
+        .gif-tags-scroll {
+            flex-shrink: 0;
+        }
+        .gif-search-wrap {
+            flex-shrink: 0;
         }
         .gif-grid {
+            flex: 1;
+            min-height: 0;
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 6px;
-            max-height: 230px;
             overflow-y: auto;
-            padding: 4px;
+            padding: 4px 8px 10px;
+            align-content: start;
         }
         .gif-item {
             width: 100%;
-            height: 95px;
+            height: 92px;
             object-fit: cover;
             border-radius: 8px;
             cursor: pointer;
+            background: rgba(255, 255, 255, 0.05);
             transition: transform 0.15s ease;
         }
         .gif-item:hover {
@@ -2790,20 +2775,23 @@
             box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
         }
         .stickers-grid {
+            flex: 1;
+            min-height: 0;
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            max-height: 230px;
+            gap: 10px;
             overflow-y: auto;
-            padding: 4px;
+            padding: 8px;
+            align-content: start;
         }
         .sticker-item {
-            width: 54px;
-            height: 54px;
+            width: 58px;
+            height: 58px;
             object-fit: contain;
             cursor: pointer;
             transition: transform 0.15s ease;
             margin: auto;
+            filter: drop-shadow(0 3px 8px rgba(0,0,0,0.45));
         }
         .sticker-item:hover {
             transform: scale(1.15);
@@ -2814,13 +2802,21 @@
             padding: 2px !important;
             border: none !important;
         }
+        .sticker-bubble .msg-status-wrap.media-meta {
+            background: rgba(7, 11, 20, 0.78);
+            padding: 2px 6px;
+            border-radius: 10px;
+            margin-top: 4px;
+            backdrop-filter: blur(6px);
+        }
         .sticker-bubble:after { display: none !important; }
         .sticker-bubble:before { display: none !important; }
         .sticker-img {
-            width: 110px;
-            height: 110px;
+            width: 112px;
+            height: 112px;
             object-fit: contain;
             display: block;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
         }
 
         /* 8. WALLPAPER SWITCHER MODAL */
@@ -3140,7 +3136,7 @@
 
             <div class="footer">
                 <div class="footer-actions-left">
-                    <label class="upload" id="uploadLabel" title="Send Photo">
+                    <label class="upload" id="uploadLabel" title="Send Photo" onclick="window.isNextUploadViewOnce = false;">
                         📷
                         <input type="file" id="imageInput" accept="image/*" multiple="multiple"/>
                     </label>
@@ -3159,16 +3155,16 @@
             </div>
 
             <div id="emojiPicker">
-                <div class="emoji-header">📋 Emoji &amp; more</div>
-                <div class="emoji-search">
-                    <input type="text" id="emojiSearchInput" placeholder="🔍 Search Emojis..." oninput="filterEmojis()"/>
-                </div>
+                <div class="emoji-header">📋 Emoji, GIFs &amp; Stickers</div>
                 <div class="picker-tabs-row">
                     <div class="picker-tab active" id="tabEmojis" onclick="switchPickerTab('emojis')">😀 Emojis</div>
                     <div class="picker-tab" id="tabGifs" onclick="switchPickerTab('gifs')">🎬 GIFs</div>
                     <div class="picker-tab" id="tabStickers" onclick="switchPickerTab('stickers')">✨ Stickers</div>
                 </div>
                 <div id="pickerSectionEmojis">
+                    <div class="emoji-search">
+                        <input type="text" id="emojiSearchInput" placeholder="🔍 Search Emojis..." oninput="filterEmojis()"/>
+                    </div>
                     <div class="emoji-grid" id="emojiGridContainer"></div>
                 </div>
                 <div id="pickerSectionGifs" style="display:none;">
@@ -3272,7 +3268,7 @@
 <script type='module'>
 //<![CDATA[
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-    import { getDatabase, ref, push, set, get, update, onChildAdded, onChildChanged, onValue, remove, onDisconnect, query, limitToLast, endBefore } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
+    import { getDatabase, ref, push, set, get, update, onChildAdded, onChildChanged, onChildRemoved, onValue, remove, onDisconnect, query, limitToLast, endBefore } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
 
     /* FIREBASE CONFIGURATION */
     const firebaseConfig = {
@@ -3569,7 +3565,8 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
                 let replyPayload = activeReplyData ? { name: activeReplyData.name, text: activeReplyData.text, key: activeReplyData.key } : null;
 
                 try {
-                    await push(roomRef, {
+                    const nowTs = Date.now();
+                    let voicePayload = {
                         name: username,
                         senderId: myId,
                         text: "",
@@ -3577,16 +3574,23 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
                         audio: base64Audio,
                         duration: durationText,
                         time: getTime(),
-                        timestamp: Date.now(),
+                        timestamp: nowTs,
                         status: 'sent',
-                        seenBy: { [myId]: Date.now() },
-                        deliveredTo: { [myId]: Date.now() },
+                        seenBy: { [myId]: nowTs },
+                        deliveredTo: { [myId]: nowTs },
                         replyTo: replyPayload,
                         isDeleted: false,
                         deletedBy: ""
-                    });
-                    update(ref(db, "rooms/" + currentRoom + "/info"), { lastActive: Date.now() }).catch(() => {});
+                    };
+                    if (currentBurnerSeconds > 0) {
+                        voicePayload.ttl = currentBurnerSeconds;
+                        voicePayload.expiresAt = nowTs + (currentBurnerSeconds * 1000);
+                    }
+                    await push(roomRef, voicePayload);
+                    if (window.AudioEngine) window.AudioEngine.playSendSwoosh();
+                    update(ref(db, "rooms/" + currentRoom + "/info"), { lastActive: nowTs }).catch(() => {});
                     cancelReply();
+                    window.scrollToBottomInstant();
                 } catch (err) { window.showToast("Failed to send audio: " + err.message, "❌"); }
             };
             reader.readAsDataURL(audioBlob);
@@ -3746,20 +3750,42 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
 
                 if (msgs.length > 0) {
                     oldestMessageKey = msgs[0].key;
-                    const loadBox = document.getElementById("loadOlderContainer");
+                    const anchorEl = msgArea.querySelector(".chat-security-banner") || document.getElementById("loadOlderContainer");
 
-                    msgs.reverse().forEach((item) => {
+                    // Insert chronologically right after security banner
+                    const frag = document.createDocumentFragment();
+                    let batchPrevDate = null;
+                    msgs.forEach((item) => {
+                        if (document.getElementById("msg-" + item.key)) return;
                         const m = item.val();
                         if (m && m.timestamp && (Date.now() - m.timestamp > TEN_DAYS_MS)) {
                             remove(ref(db, "rooms/" + currentRoom + "/messages/" + item.key)).catch(() => {});
                             return;
                         }
+                        const dLabel = formatMessageDateLabel(m.timestamp || Date.now());
+                        if (dLabel !== batchPrevDate) {
+                            batchPrevDate = dLabel;
+                            const dateDiv = document.createElement("div");
+                            dateDiv.className = "date-divider";
+                            dateDiv.innerHTML = `<span>${dLabel}</span>`;
+                            frag.appendChild(dateDiv);
+                        }
                         let wrap = renderMessageBubble(m, item.key);
-                        loadBox.after(wrap);
+                        frag.appendChild(wrap);
                     });
 
-                    // Restore exact scroll position so chat doesn't jump
+                    // Remove duplicate first date-divider if it matches the existing top divider
+                    const nextDivider = anchorEl.nextElementSibling;
+                    if (nextDivider && nextDivider.classList.contains("date-divider") && batchPrevDate && nextDivider.innerText.trim().toUpperCase() === batchPrevDate.toUpperCase()) {
+                        nextDivider.remove();
+                    }
+
+                    anchorEl.after(frag);
+
+                    // Restore exact scroll position instantly so chat doesn't jump
+                    isProgrammaticScroll = true;
                     msgArea.scrollTop = (msgArea.scrollHeight - oldScrollHeight) + oldScrollTop;
+                    requestAnimationFrame(() => { isProgrammaticScroll = false; });
 
                     if (msgs.length < 30) {
                         document.getElementById("loadOlderContainer").style.display = "none";
@@ -4195,6 +4221,12 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
             window.closeImageViewer();
             window.closeActiveUsersModal();
             window.closeAttachMenu();
+            if (window.closeCreatePollModal) window.closeCreatePollModal();
+            if (window.closeWallpaperModal) window.closeWallpaperModal();
+            if (window.toggleChatSearch) window.toggleChatSearch(false);
+            if (window.removeMenu) window.removeMenu();
+            const picker = document.getElementById("emojiPicker");
+            if (picker) picker.style.display = "none";
         }
 
         if (e.key === "Enter" && !e.shiftKey) {
@@ -4245,7 +4277,7 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
 
 
     /* FULLSCREEN HD LIGHTBOX VIEWER & DOWNLOAD */
-    window.openImageViewer = (imgSrc, fileName = "chat_photo_hd.jpg") => {
+    window.openImageViewer = (imgSrc, fileName = "chat_photo_hd.jpg", isViewOnce = false) => {
         const modal = document.getElementById("imageViewerModal");
         const img = document.getElementById("imageViewerImg");
         const title = document.getElementById("imageViewerTitle");
@@ -4254,8 +4286,18 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
         if (!modal || !img) return;
 
         img.src = imgSrc;
-        title.innerText = "📷 " + fileName;
-        dlBtn.onclick = () => window.downloadImage(imgSrc, fileName);
+        if (isViewOnce) {
+            title.innerText = "① View Once Photo (Private)";
+            if (dlBtn) dlBtn.style.display = "none";
+            img.oncontextmenu = (e) => { e.preventDefault(); return false; };
+        } else {
+            title.innerText = "📷 " + fileName;
+            if (dlBtn) {
+                dlBtn.style.display = "flex";
+                dlBtn.onclick = () => window.downloadImage(imgSrc, fileName);
+            }
+            img.oncontextmenu = null;
+        }
 
         modal.style.display = "flex";
     };
@@ -4392,6 +4434,7 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
 
     let activePreviewUrls = [];
     window.clearSelectedImages = () => {
+        window.isNextUploadViewOnce = false;
         document.getElementById("imageInput").value = "";
         const previewBox = document.getElementById("previewBox");
         document.getElementById("previewThumbsContainer").innerHTML = "";
@@ -4432,10 +4475,9 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
                 if (document.activeElement) document.activeElement.blur();
             }
         }
-        setTimeout(() => {
-            let msgArea = document.getElementById("messages");
-            if (msgArea) msgArea.scrollTop = msgArea.scrollHeight;
-        }, 100);
+        if (userIsNearBottom) {
+            setTimeout(() => { window.scrollToBottomInstant(); }, 80);
+        }
     };
 
     window.filterEmojis = () => {
@@ -4514,11 +4556,41 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
         } catch (error) { window.showToast(error.message, "⚠️"); }
     };
 
+    function getMessagePreviewLabel(msg) {
+        if (!msg) return "Message";
+        if (msg.text && msg.text.trim() !== "") return msg.text;
+        if (msg.type === "poll") return "📊 Poll: " + (msg.question || "Vote");
+        if (msg.isViewOnce) return "① View Once Photo";
+        if (msg.image) return "📷 Photo";
+        if (msg.type === "gif") return "🎬 GIF";
+        if (msg.type === "sticker") return "✨ Sticker";
+        if (msg.audio) return "🎙️ Voice Note";
+        if (msg.fileData) return (msg.isFolder ? "📁 " : "📄 ") + (msg.fileName || "File");
+        return "Message";
+    }
+
+    function formatBurnerRemaining(sec) {
+        if (sec >= 3600) {
+            const h = Math.floor(sec / 3600);
+            const m = Math.floor((sec % 3600) / 60);
+            return `${h}h ${m}m`;
+        }
+        if (sec >= 60) {
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return `${m}m ${s}s`;
+        }
+        return `${sec}s`;
+    }
+
     function renderMessageBubble(msg, dataKey, existingWrap = null) {
         let wrap = existingWrap;
         if (!wrap) {
             wrap = document.createElement("div");
             wrap.id = "msg-" + dataKey;
+        } else if (wrap._burnerInterval) {
+            clearInterval(wrap._burnerInterval);
+            wrap._burnerInterval = null;
         }
         wrap.className = "msg-wrap " + (msg.name === username ? "me-wrap" : "other-wrap");
         wrap.style.transform = 'translateX(0px)';
@@ -4535,25 +4607,28 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
             bubble.classList.add("deleted-msg");
         }
 
+        const previewLabel = getMessagePreviewLabel(msg);
+        const copyableText = (msg.text && msg.text.trim() !== "") ? msg.text : (msg.type === "poll" ? (msg.question || "") : "");
+
         bubble.setAttribute("data-msgtext", msg.text || "");
+        bubble.setAttribute("data-msgpreview", previewLabel);
+        bubble.setAttribute("data-copytext", copyableText);
         bubble.setAttribute("data-msgkey", dataKey);
         bubble.setAttribute("data-msgname", msg.name || "");
         if (msg.isDeleted) bubble.setAttribute("data-deleted", "true");
 
         if (!msg.isDeleted) {
             bubble.ondblclick = () => {
-                window.initiateReply(msg.name, msg.text, dataKey, false);
+                window.initiateReply(msg.name, previewLabel, dataKey, false);
             };
         }
 
         const isMe = (msg.name === username);
         const tickHTML = isMe && !msg.isDeleted ? getTickSVG(getMessageStatus(msg)) : "";
 
-        // WhatsApp does not display sender name on your own messages
-        // Dynamic vibrant WhatsApp user color for group messages
         const USER_COLORS = [
-            "#25d366", "#34b7f1", "#f78620", "#a855f7", 
-            "#ec4899", "#06b6d4", "#eab308", "#10b981", 
+            "#25d366", "#34b7f1", "#f78620", "#a855f7",
+            "#ec4899", "#06b6d4", "#eab308", "#10b981",
             "#f43f5e", "#6366f1", "#14b8a6", "#fb923c"
         ];
         function getUserColor(n) {
@@ -4563,6 +4638,12 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
             return USER_COLORS[Math.abs(h) % USER_COLORS.length];
         }
         let innerHTMLContent = isMe ? "" : `<div class="name" style="color:${getUserColor(msg.name)}">${safe(msg.name)}</div>`;
+
+        let burnerChip = "";
+        if (msg.expiresAt && !msg.isDeleted) {
+            const remaining = Math.max(0, Math.round((msg.expiresAt - Date.now()) / 1000));
+            burnerChip = `<span class="burner-chip burner-chip-${dataKey}">🔥 ${formatBurnerRemaining(remaining)}</span>`;
+        }
 
         if (msg.isDeleted) {
             let executioner = msg.deletedBy === username ? "You" : safe(msg.deletedBy);
@@ -4577,7 +4658,7 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
                 innerHTMLContent += `
                     <div class="reply-in-msg" onclick="window.scrollToMessage('${safe(msg.replyTo.key)}')">
                         <div class="reply-in-user">⤺ ${safe(msg.replyTo.name)}</div>
-                        <div class="reply-in-text">${safe(msg.replyTo.text || "📷 Image File")}</div>
+                        <div class="reply-in-text">${safe(msg.replyTo.text || "Message")}</div>
                     </div>
                 `;
             }
@@ -4601,7 +4682,7 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
                 });
                 innerHTMLContent += `
                     <div class="poll-card">
-                        <div class="poll-question">📊 ${safe(msg.question)}</div>
+                        <div class="poll-question">📊 ${safe(msg.question)} ${burnerChip}</div>
                         <div class="poll-meta">${msg.allowMultiple ? 'Multiple votes allowed' : 'Single vote'} • ${totalVotes} total votes</div>
                         <div class="poll-options-list">${optionsHtml}</div>
                         <div class="msg-status-wrap media-meta">
@@ -4617,10 +4698,10 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
                 const viewedKey = `viewonce_${dataKey}_${username}`;
                 const isOpened = !!localStorage.getItem(viewedKey) || (msg.viewedBy && msg.viewedBy[sanitizeUserKey(username)]);
                 innerHTMLContent += `
-                    <div class="view-once-card ${isOpened ? 'opened' : ''}" id="viewonce-card-${dataKey}" onclick="window.openViewOnceMedia('${dataKey}', '${msg.image || msg.fileUrl}')">
+                    <div class="view-once-card ${isOpened ? 'opened' : ''}" id="viewonce-card-${dataKey}">
                         <span class="view-once-badge ${isOpened ? 'opened' : ''}">①</span>
                         <div class="view-once-info">
-                            <span class="view-once-title">${isOpened ? 'Photo Opened' : 'View Once Photo'}</span>
+                            <span class="view-once-title">${isOpened ? 'Photo Opened' : 'View Once Photo'} ${burnerChip}</span>
                             <span class="view-once-sub">${isOpened ? 'Unavailable' : 'Tap to view once'}</span>
                         </div>
                     </div>
@@ -4632,8 +4713,9 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
             } else if (msg.image) {
                 innerHTMLContent += `
                 <div class="image-container-box">
-                    <img src="${msg.image}" class="chat-loaded-img" alt="Photo" onerror="this.style.display='none'; this.parentElement.innerText='⚠️ Could not load image';">
+                    <img src="${msg.image}" class="chat-loaded-img" alt="Photo" onload="window.handleImgLoadScroll()" onerror="this.style.display='none'; this.parentElement.innerText='⚠️ Could not load image';">
                 </div>
+                ${burnerChip ? `<div style="margin-top:4px;">${burnerChip}</div>` : ""}
                 <div class="msg-status-wrap media-meta">
                     <span class="time">${msg.time || ""}</span>
                     ${tickHTML}
@@ -4644,8 +4726,9 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
             if (msg.type === "sticker") {
                 bubble.classList.add("sticker-bubble");
                 innerHTMLContent += `
-                    <img src="${msg.fileUrl}" class="sticker-img" alt="Sticker">
-                    <div class="msg-status-wrap media-meta" style="position:absolute; bottom:2px; right:4px;">
+                    <img src="${msg.fileUrl}" class="sticker-img" alt="Sticker" onload="window.handleImgLoadScroll()">
+                    ${burnerChip ? `<div>${burnerChip}</div>` : ""}
+                    <div class="msg-status-wrap media-meta">
                         <span class="time">${msg.time || ""}</span>
                         ${tickHTML}
                     </div>
@@ -4656,8 +4739,9 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
             if (msg.type === "gif") {
                 innerHTMLContent += `
                     <div class="image-container-box">
-                        <img src="${msg.fileUrl}" class="chat-loaded-img" alt="GIF" style="border-radius:10px; max-width:240px; display:block;">
+                        <img src="${msg.fileUrl}" class="chat-loaded-img" alt="GIF" onload="window.handleImgLoadScroll()" style="border-radius:10px; max-width:240px; display:block;">
                     </div>
+                    ${burnerChip ? `<div style="margin-top:4px;">${burnerChip}</div>` : ""}
                     <div class="msg-status-wrap media-meta">
                         <span class="time">${msg.time || ""}</span>
                         ${tickHTML}
@@ -4665,13 +4749,8 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
                 `;
             }
 
-            // E. REGULAR TEXT MESSAGE (WITH BURNER FLAME CHIP IF ACTIVE)
-            if (msg.text && msg.text.trim() !== "" && !msg.type) {
-                let burnerChip = "";
-                if (msg.expiresAt) {
-                    const remaining = Math.max(0, Math.round((msg.expiresAt - Date.now()) / 1000));
-                    burnerChip = `<span class="burner-chip burner-chip-${dataKey}">🔥 ${remaining}s</span>`;
-                }
+            // E. REGULAR TEXT MESSAGE
+            if (msg.text && msg.text.trim() !== "" && !msg.type && !msg.isViewOnce) {
                 innerHTMLContent += `
                     <div class="msg-content-wrap">
                         <span class="text">${formatMessageText(msg.text)}</span>
@@ -4690,7 +4769,7 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
                     <button class="audio-play-btn" onclick="window.playAudioMessage('${dataKey}', '${msg.audio}', this)">▶</button>
                     <div class="audio-track-wrap">
                         <div class="audio-progress-bar"><div class="audio-progress-fill"></div></div>
-                        <div class="audio-time-label">${safe(msg.duration || "Voice Note")}</div>
+                        <div class="audio-time-label">${safe(msg.duration || "Voice Note")} ${burnerChip}</div>
                     </div>
                 </div>
                 <div class="msg-status-wrap media-meta">
@@ -4705,7 +4784,7 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
                     <div class="file-icon-box">${msg.isFolder ? '📁' : getFileIcon(msg.fileName)}</div>
                     <div class="file-info-box">
                         <div class="file-name-text" title="${safe(msg.fileName)}">${safe(msg.fileName)}</div>
-                        <div class="file-meta-text">${safe(msg.fileSize || "")} • ${msg.isFolder ? `FOLDER (${safe(msg.folderFileCount || "Multi")} files)` : safe((msg.fileName ? msg.fileName.split('.').pop().toUpperCase() : 'FILE'))}</div>
+                        <div class="file-meta-text">${safe(msg.fileSize || "")} • ${msg.isFolder ? `FOLDER (${safe(msg.folderFileCount || "Multi")} files)` : safe((msg.fileName ? msg.fileName.split('.').pop().toUpperCase() : 'FILE'))} ${burnerChip}</div>
                     </div>
                     <button class="file-download-btn" title="Download ${msg.isFolder ? 'Folder' : 'File'}">⬇</button>
                 </div>
@@ -4720,16 +4799,27 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
 
         bubble.innerHTML = innerHTMLContent;
 
-        if (msg.image) {
+        if (msg.isViewOnce && !msg.isDeleted) {
+            const voCard = bubble.querySelector(`#viewonce-card-${dataKey}`);
+            if (voCard) {
+                voCard.onclick = () => window.openViewOnceMedia(dataKey, msg.image || msg.fileUrl);
+            }
+        } else if (msg.image && !msg.isDeleted) {
             const imgFileName = msg.originalName || "photo_" + dataKey + ".jpg";
             bubble.setAttribute("data-imgname", imgFileName);
             const chatImg = bubble.querySelector(".chat-loaded-img");
             if (chatImg) {
-                chatImg.onclick = () => window.openImageViewer(msg.image, imgFileName);
+                chatImg.onclick = () => window.openImageViewer(msg.image, imgFileName, false);
+            }
+        } else if (msg.type === "gif" && !msg.isDeleted) {
+            bubble.setAttribute("data-imgname", "chat_gif_" + dataKey + ".gif");
+            const gifImg = bubble.querySelector(".chat-loaded-img");
+            if (gifImg) {
+                gifImg.onclick = () => window.openImageViewer(msg.fileUrl, "chat_gif_" + dataKey + ".gif", false);
             }
         }
 
-        if (msg.fileData) {
+        if (msg.fileData && !msg.isDeleted) {
             const fileBtn = bubble.querySelector(".file-download-btn");
             if (fileBtn) {
                 fileBtn.onclick = (e) => {
@@ -4783,7 +4873,7 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
         }
 
         if (!msg.isDeleted) {
-            setupSwipeToReply(wrap, msg.name, msg.text, dataKey, false);
+            setupSwipeToReply(wrap, msg.name, previewLabel, dataKey, false);
         }
 
         if (msg.expiresAt && !msg.isDeleted) {
@@ -4793,22 +4883,46 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
         return wrap;
     }
 
-    window.handleImgLoadScroll = () => {
-        if (userIsNearBottom) {
-            const msgArea = document.getElementById("messages");
+    let isInitialLoad = true;
+    let isProgrammaticScroll = false;
+
+    window.scrollToBottomInstant = () => {
+        const msgArea = document.getElementById("messages");
+        if (!msgArea) return;
+        isProgrammaticScroll = true;
+        msgArea.style.scrollBehavior = "auto";
+        msgArea.scrollTop = msgArea.scrollHeight;
+        userIsNearBottom = true;
+        missedMessagesCount = 0;
+        const scrollBtn = document.getElementById("scrollToBottomBtn");
+        const badge = document.getElementById("unreadCountBadge");
+        if (scrollBtn) scrollBtn.style.display = "none";
+        if (badge) badge.style.display = "none";
+        requestAnimationFrame(() => {
             msgArea.scrollTop = msgArea.scrollHeight;
+            setTimeout(() => { isProgrammaticScroll = false; }, 50);
+        });
+    };
+
+    window.handleImgLoadScroll = () => {
+        if (userIsNearBottom || isInitialLoad) {
+            window.scrollToBottomInstant();
         }
     };
 
+    let scrollListenerAttached = false;
     function setupScrollDetection() {
+        if (scrollListenerAttached) return;
+        scrollListenerAttached = true;
         const msgArea = document.getElementById("messages");
         const scrollBtn = document.getElementById("scrollToBottomBtn");
         const badge = document.getElementById("unreadCountBadge");
 
         msgArea.addEventListener("scroll", () => {
+            if (isInitialLoad || isProgrammaticScroll) return;
             const distanceToBottom = msgArea.scrollHeight - msgArea.scrollTop - msgArea.clientHeight;
-            
-            if (distanceToBottom < 150) {
+
+            if (distanceToBottom < 120) {
                 userIsNearBottom = true;
                 missedMessagesCount = 0;
                 scrollBtn.style.display = "none";
@@ -4817,15 +4931,19 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
                 userIsNearBottom = false;
                 scrollBtn.style.display = "flex";
             }
-        });
+        }, { passive: true });
     }
 
     window.handleScrollToBottomClick = () => {
         const msgArea = document.getElementById("messages");
-        msgArea.scrollTop = msgArea.scrollHeight;
+        if (!msgArea) return;
+        isProgrammaticScroll = true;
+        msgArea.scrollTo({ top: msgArea.scrollHeight, behavior: "smooth" });
+        userIsNearBottom = true;
         missedMessagesCount = 0;
         document.getElementById("scrollToBottomBtn").style.display = "none";
         document.getElementById("unreadCountBadge").style.display = "none";
+        setTimeout(() => { isProgrammaticScroll = false; }, 400);
     };
 
     let lastRenderedDate = null;
@@ -4901,12 +5019,14 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
         }
     };
     window.AudioEngine = AudioEngine;
+    // Unlock audio context smoothly on first user interaction
+    ['pointerdown', 'keydown'].forEach(evt => {
+        document.addEventListener(evt, () => AudioEngine.init(), { once: true, passive: true });
+    });
 
-    // Helper: Escape regex
     function escapeRegExp(string) {
         return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     }
-    // Helper: Sanitize User Key for Firebase paths
     function sanitizeUserKey(u) {
         return (u || "anon").replace(/[.#$\[\]]/g, "_");
     }
@@ -4945,7 +5065,7 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
         if (msgEl) msgEl.classList.add("wallpaper-" + saved);
     })();
 
-    // 3. CHAT SEARCH
+    // 3. CHAT SEARCH (SAFE FOR LINKS, FILES & POLLS)
     let searchMatches = [];
     let currentMatchIndex = -1;
     window.toggleChatSearch = (forceState) => {
@@ -4966,27 +5086,53 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
             clearSearchHighlights();
         }
     };
+    function highlightTextNodesInElement(el, regex) {
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+        const nodes = [];
+        let node;
+        while ((node = walker.nextNode())) {
+            if (node.nodeValue && regex.test(node.nodeValue)) {
+                nodes.push(node);
+            }
+            regex.lastIndex = 0;
+        }
+        nodes.forEach(textNode => {
+            const frag = document.createDocumentFragment();
+            const val = textNode.nodeValue;
+            let lastIdx = 0;
+            let match;
+            regex.lastIndex = 0;
+            while ((match = regex.exec(val)) !== null) {
+                if (match.index > lastIdx) {
+                    frag.appendChild(document.createTextNode(val.slice(lastIdx, match.index)));
+                }
+                const mark = document.createElement("mark");
+                mark.className = "search-highlight";
+                mark.textContent = match[0];
+                frag.appendChild(mark);
+                searchMatches.push(mark);
+                lastIdx = regex.lastIndex;
+                if (match[0].length === 0) break;
+            }
+            if (lastIdx < val.length) {
+                frag.appendChild(document.createTextNode(val.slice(lastIdx)));
+            }
+            if (textNode.parentNode) textNode.parentNode.replaceChild(frag, textNode);
+        });
+    }
     window.handleChatSearch = (query) => {
         clearSearchHighlights();
         searchMatches = [];
         currentMatchIndex = -1;
-        const q = query.trim().toLowerCase();
+        const q = query.trim();
         if (!q) {
             updateSearchCounter();
             return;
         }
-        const bubbles = document.querySelectorAll("#messages .msg");
-        bubbles.forEach(bubble => {
-            const textNode = bubble.querySelector(".text");
-            if (!textNode) return;
-            const origText = textNode.textContent;
-            const lower = origText.toLowerCase();
-            if (lower.includes(q)) {
-                const regex = new RegExp(`(${escapeRegExp(q)})`, "gi");
-                textNode.innerHTML = safe(origText).replace(regex, '<mark class="search-highlight">$1</mark>');
-                const marks = textNode.querySelectorAll("mark.search-highlight");
-                marks.forEach(m => searchMatches.push(m));
-            }
+        const regex = new RegExp(escapeRegExp(q), "gi");
+        const targets = document.querySelectorAll("#messages .msg .text, #messages .msg .file-name-text, #messages .msg .poll-question");
+        targets.forEach(el => {
+            highlightTextNodesInElement(el, regex);
         });
         if (searchMatches.length > 0) {
             currentMatchIndex = searchMatches.length - 1;
@@ -5011,9 +5157,12 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
         }
     }
     function clearSearchHighlights() {
-        document.querySelectorAll("mark.search-highlight").forEach(m => {
+        document.querySelectorAll("#messages mark.search-highlight").forEach(m => {
             const parent = m.parentNode;
-            if (parent) parent.replaceChild(document.createTextNode(m.textContent), m);
+            if (parent) {
+                parent.replaceChild(document.createTextNode(m.textContent), m);
+                parent.normalize();
+            }
         });
         searchMatches = [];
         currentMatchIndex = -1;
@@ -5102,7 +5251,7 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
             if (attachStatus) attachStatus.innerText = "Auto-deletes messages (Currently Off)";
             if (window.showToast) window.showToast("Burner Mode turned Off", "⏱️");
         } else {
-            const text = seconds < 60 ? `${seconds}s` : `${Math.round(seconds/60)}m`;
+            const text = seconds >= 3600 ? "1h" : (seconds < 60 ? `${seconds}s` : `${Math.round(seconds/60)}m`);
             if (bar) bar.style.display = "flex";
             if (label) label.innerText = text;
             if (attachStatus) attachStatus.innerText = `Active (${text})`;
@@ -5111,20 +5260,26 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
     };
     function initBurnerCountdown(wrapEl, msgKey, expiresAt) {
         if (!expiresAt) return;
-        const checkInterval = setInterval(() => {
+        if (wrapEl._burnerInterval) clearInterval(wrapEl._burnerInterval);
+        const updateTick = () => {
+            if (!wrapEl.isConnected) {
+                clearInterval(wrapEl._burnerInterval);
+                return;
+            }
             const remaining = Math.round((expiresAt - Date.now()) / 1000);
             const chip = wrapEl.querySelector(`.burner-chip-${msgKey}`);
             if (remaining <= 0) {
-                clearInterval(checkInterval);
+                clearInterval(wrapEl._burnerInterval);
                 wrapEl.classList.add("disintegrate-out");
                 setTimeout(() => {
                     if (wrapEl.parentNode) wrapEl.parentNode.removeChild(wrapEl);
                     if (currentRoom) remove(ref(db, "rooms/" + currentRoom + "/messages/" + msgKey)).catch(() => {});
                 }, 400);
             } else if (chip) {
-                chip.innerText = `🔥 ${remaining}s`;
+                chip.innerText = `🔥 ${formatBurnerRemaining(remaining)}`;
             }
-        }, 1000);
+        };
+        wrapEl._burnerInterval = setInterval(updateTick, 1000);
     }
 
     // 6. VIEW ONCE MEDIA
@@ -5146,7 +5301,7 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
         if (currentRoom) {
             set(ref(db, `rooms/${currentRoom}/messages/${key}/viewedBy/${sanitizeUserKey(username)}`), Date.now()).catch(() => {});
         }
-        window.openImageViewer(url);
+        window.openImageViewer(url, "view_once_photo.jpg", true);
         const card = document.getElementById(`viewonce-card-${key}`);
         if (card) {
             card.classList.add("opened");
@@ -5166,7 +5321,17 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
         const menu = document.getElementById("attachMenu");
         if (menu) menu.style.display = "none";
         const q = document.getElementById("pollQuestionInput");
-        if (q) { q.value = ""; q.focus(); }
+        if (q) { q.value = ""; }
+        const container = document.getElementById("pollOptionsContainer");
+        if (container) {
+            container.innerHTML = `
+                <input type="text" class="poll-input-field poll-opt-input" placeholder="Option 1" maxlength="60">
+                <input type="text" class="poll-input-field poll-opt-input" placeholder="Option 2" maxlength="60">
+            `;
+        }
+        const multi = document.getElementById("pollMultiSelect");
+        if (multi) multi.checked = false;
+        if (q) q.focus();
     };
     window.closeCreatePollModal = () => {
         const m = document.getElementById("pollModal");
@@ -5207,6 +5372,7 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
         }
         const allowMultiple = document.getElementById("pollMultiSelect").checked;
         if (!currentRoom) return;
+        const nowTs = Date.now();
         const pollData = {
             type: "poll",
             question: question,
@@ -5216,18 +5382,23 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
             name: username,
             senderId: myId,
             time: getTime(),
-            timestamp: Date.now(),
+            timestamp: nowTs,
             status: 'sent',
-            seenBy: { [myId]: Date.now() },
-            deliveredTo: { [myId]: Date.now() },
+            seenBy: { [myId]: nowTs },
+            deliveredTo: { [myId]: nowTs },
             isDeleted: false,
             deletedBy: ""
         };
+        if (currentBurnerSeconds > 0) {
+            pollData.ttl = currentBurnerSeconds;
+            pollData.expiresAt = nowTs + (currentBurnerSeconds * 1000);
+        }
         try {
             await push(ref(db, "rooms/" + currentRoom + "/messages"), pollData);
             if (window.AudioEngine) window.AudioEngine.playSendSwoosh();
             window.closeCreatePollModal();
             if (window.showToast) window.showToast("Live poll launched! 📊", "📊");
+            window.scrollToBottomInstant();
         } catch(e) {
             if (window.showToast) window.showToast("Failed to launch poll", "⚠️");
         }
@@ -5259,54 +5430,72 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
         }
     };
 
-    // 8. GIFS & STICKERS
+    // 8. GIFS & STICKERS (100% RELIABLE VECTOR STICKERS + CURATED GIFS)
     const curatedGifs = {
         laugh: [
-            "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpucjNycHl2YnY1Y2pvY2pqeXdyOGNvdzB1YjRhYXZpYnR2ZWJ2eiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/10JhviFuU2BQZ2/giphy.gif",
+            "https://media.giphy.com/media/10JhviFuU2BQZ2/giphy.gif",
             "https://media.giphy.com/media/26n6Gx9moCgs1qxxt/giphy.gif",
-            "https://media.giphy.com/media/Q7ozWVYCR0nyW2rvPW/giphy.gif"
+            "https://media.giphy.com/media/Q7ozWVYCR0nyW2rvPW/giphy.gif",
+            "https://media.giphy.com/media/ZqlvCTNHpqrio/giphy.gif"
         ],
         dance: [
             "https://media.giphy.com/media/blSTtZehjAZ8I/giphy.gif",
             "https://media.giphy.com/media/13Y6LAZJqRspI4/giphy.gif",
-            "https://media.giphy.com/media/mKMGLhoD8L4yc/giphy.gif"
+            "https://media.giphy.com/media/mKMGLhoD8L4yc/giphy.gif",
+            "https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif"
         ],
         wow: [
             "https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif",
             "https://media.giphy.com/media/5VKbvrjxpVJCM/giphy.gif",
-            "https://media.giphy.com/media/xT0xeJpnrWC4XWblEk/giphy.gif"
+            "https://media.giphy.com/media/xT0xeJpnrWC4XWblEk/giphy.gif",
+            "https://media.giphy.com/media/3o72F8t9TDi2xVnxOE/giphy.gif"
         ],
         cat: [
             "https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif",
             "https://media.giphy.com/media/mlvseq9yvZhba/giphy.gif",
-            "https://media.giphy.com/media/yFQ0ywscgobJK/giphy.gif"
+            "https://media.giphy.com/media/yFQ0ywscgobJK/giphy.gif",
+            "https://media.giphy.com/media/v6aOjy0Qo1fIA/giphy.gif"
         ],
         love: [
             "https://media.giphy.com/media/M90mJvfWfd5mbUuULX/giphy.gif",
             "https://media.giphy.com/media/R6gVNROjZa40JYg305/giphy.gif",
-            "https://media.giphy.com/media/l4pTdcifPZLpDjL1e/giphy.gif"
+            "https://media.giphy.com/media/l4pTdcifPZLpDjL1e/giphy.gif",
+            "https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif"
         ],
         party: [
             "https://media.giphy.com/media/artj92V8o75VPL7AeQ/giphy.gif",
             "https://media.giphy.com/media/IwAZ6dvvvaNN6/giphy.gif",
-            "https://media.giphy.com/media/DhstvI3CH03yOTXRdC/giphy.gif"
+            "https://media.giphy.com/media/DhstvI3CH03yOTXRdC/giphy.gif",
+            "https://media.giphy.com/media/26tOZ42Mg6pbTUPHW/giphy.gif"
         ],
         bye: [
             "https://media.giphy.com/media/m9eG1qVjvNINHgtgK9/giphy.gif",
             "https://media.giphy.com/media/3o7btPCcdNniyf0ArS/giphy.gif",
-            "https://media.giphy.com/media/l0Iy69RBwtdmvwkIo/giphy.gif"
+            "https://media.giphy.com/media/l0Iy69RBwtdmvwkIo/giphy.gif",
+            "https://media.giphy.com/media/hFXwY4lER3oBO/giphy.gif"
         ]
     };
+
+    function makeStickerSvg(bg1, bg2, emoji, badge) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs><rect x="8" y="8" width="104" height="104" rx="30" fill="url(#g)" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/><text x="60" y="68" font-size="52" text-anchor="middle" dominant-baseline="middle">${emoji}</text>${badge ? `<rect x="22" y="86" width="76" height="22" rx="11" fill="#070b14" fill-opacity="0.85"/><text x="60" y="101" font-family="Arial,sans-serif" font-weight="bold" font-size="11.5" fill="#ffffff" text-anchor="middle">${badge}</text>` : ''}</svg>`;
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
     const curatedStickers = [
-        "https://cdn-icons-png.flaticon.com/512/4712/4712038.png",
-        "https://cdn-icons-png.flaticon.com/512/4712/4712109.png",
-        "https://cdn-icons-png.flaticon.com/512/9437/9437513.png",
-        "https://cdn-icons-png.flaticon.com/512/9437/9437535.png",
-        "https://cdn-icons-png.flaticon.com/512/1786/1786608.png",
-        "https://cdn-icons-png.flaticon.com/512/742/742751.png",
-        "https://cdn-icons-png.flaticon.com/512/742/742752.png",
-        "https://cdn-icons-png.flaticon.com/512/742/742923.png"
+        makeStickerSvg("#e066d9", "#7c3aed", "🤖", "HII!"),
+        makeStickerSvg("#f43f5e", "#ec4899", "❤️", "LOVE"),
+        makeStickerSvg("#f59e0b", "#ef4444", "🔥", "LIT!"),
+        makeStickerSvg("#38bdf8", "#2563eb", "😂", "HAHA"),
+        makeStickerSvg("#8b5cf6", "#06b6d4", "😎", "COOL"),
+        makeStickerSvg("#10b981", "#059669", "👍", "OKAY"),
+        makeStickerSvg("#ec4899", "#8b5cf6", "🚀", "BOOM"),
+        makeStickerSvg("#eab308", "#f97316", "🎉", "PARTY"),
+        makeStickerSvg("#6366f1", "#ec4899", "🙏", "THANKS"),
+        makeStickerSvg("#06b6d4", "#3b82f6", "🥳", "YAY!"),
+        makeStickerSvg("#f97316", "#eab308", "💯", "100%"),
+        makeStickerSvg("#a855f7", "#38bdf8", "👑", "BOSS")
     ];
+
     window.switchPickerTab = (tab) => {
         document.querySelectorAll(".picker-tab").forEach(t => t.classList.remove("active"));
         const tabE = document.getElementById("tabEmojis");
@@ -5318,16 +5507,22 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
         const pE = document.getElementById("pickerSectionEmojis");
         const pG = document.getElementById("pickerSectionGifs");
         const pS = document.getElementById("pickerSectionStickers");
-        if (pE) pE.style.display = (tab === "emojis") ? "block" : "none";
-        if (pG) pG.style.display = (tab === "gifs") ? "block" : "none";
-        if (pS) pS.style.display = (tab === "stickers") ? "block" : "none";
+        if (pE) pE.style.display = (tab === "emojis") ? "flex" : "none";
+        if (pG) pG.style.display = (tab === "gifs") ? "flex" : "none";
+        if (pS) pS.style.display = (tab === "stickers") ? "flex" : "none";
         if (tab === "gifs") loadDefaultGifs();
         if (tab === "stickers") loadDefaultStickers();
     };
     function loadDefaultGifs() {
-        filterGifCategory('laugh');
+        const grid = document.getElementById("gifGridContainer");
+        if (grid && grid.children.length === 0) {
+            filterGifCategory('laugh');
+        }
     }
     window.filterGifCategory = (cat) => {
+        document.querySelectorAll(".gif-tag").forEach(tag => {
+            tag.classList.toggle("active", tag.getAttribute("onclick") && tag.getAttribute("onclick").includes(`'${cat}'`));
+        });
         const grid = document.getElementById("gifGridContainer");
         if (!grid) return;
         grid.innerHTML = "";
@@ -5337,13 +5532,15 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
             img.className = "gif-item";
             img.src = url;
             img.loading = "lazy";
+            img.alt = cat + " gif";
             img.onclick = () => window.sendGif(url);
             grid.appendChild(img);
         });
     };
     window.searchGifs = (query) => {
         const q = query.trim().toLowerCase();
-        if (!q) { loadDefaultGifs(); return; }
+        if (!q) { filterGifCategory('laugh'); return; }
+        document.querySelectorAll(".gif-tag").forEach(tag => tag.classList.remove("active"));
         const grid = document.getElementById("gifGridContainer");
         if (!grid) return;
         grid.innerHTML = "";
@@ -5354,7 +5551,7 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
             }
         }
         if (matched.length === 0) {
-            matched = curatedGifs.laugh.concat(curatedGifs.dance);
+            matched = curatedGifs.laugh.concat(curatedGifs.dance, curatedGifs.wow);
         }
         matched.forEach(url => {
             const img = document.createElement("img");
@@ -5374,64 +5571,87 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
             img.className = "sticker-item";
             img.src = url;
             img.loading = "lazy";
+            img.alt = "Sticker";
             img.onclick = () => window.sendSticker(url);
             grid.appendChild(img);
         });
     }
     window.sendSticker = async (stickerUrl) => {
         if (!currentRoom) return;
+        const nowTs = Date.now();
         const msgData = {
             type: "sticker",
             fileUrl: stickerUrl,
             name: username,
             senderId: myId,
             time: getTime(),
-            timestamp: Date.now(),
+            timestamp: nowTs,
             status: 'sent',
-            seenBy: { [myId]: Date.now() },
-            deliveredTo: { [myId]: Date.now() },
+            seenBy: { [myId]: nowTs },
+            deliveredTo: { [myId]: nowTs },
             isDeleted: false,
             deletedBy: ""
         };
+        if (currentBurnerSeconds > 0) {
+            msgData.ttl = currentBurnerSeconds;
+            msgData.expiresAt = nowTs + (currentBurnerSeconds * 1000);
+        }
         try {
             await push(ref(db, "rooms/" + currentRoom + "/messages"), msgData);
             if (window.AudioEngine) window.AudioEngine.playSendSwoosh();
             const picker = document.getElementById("emojiPicker");
             if (picker) picker.style.display = "none";
+            window.scrollToBottomInstant();
         } catch(e) {
             console.error(e);
         }
     };
     window.sendGif = async (gifUrl) => {
         if (!currentRoom) return;
+        const nowTs = Date.now();
         const msgData = {
             type: "gif",
             fileUrl: gifUrl,
             name: username,
             senderId: myId,
             time: getTime(),
-            timestamp: Date.now(),
+            timestamp: nowTs,
             status: 'sent',
-            seenBy: { [myId]: Date.now() },
-            deliveredTo: { [myId]: Date.now() },
+            seenBy: { [myId]: nowTs },
+            deliveredTo: { [myId]: nowTs },
             isDeleted: false,
             deletedBy: ""
         };
+        if (currentBurnerSeconds > 0) {
+            msgData.ttl = currentBurnerSeconds;
+            msgData.expiresAt = nowTs + (currentBurnerSeconds * 1000);
+        }
         try {
             await push(ref(db, "rooms/" + currentRoom + "/messages"), msgData);
             if (window.AudioEngine) window.AudioEngine.playSendSwoosh();
             const picker = document.getElementById("emojiPicker");
             if (picker) picker.style.display = "none";
+            window.scrollToBottomInstant();
         } catch(e) {
             console.error(e);
         }
     };
 
-
-    function openChat(code, room, roomCreatedAt = null) {
-        lastRenderedDate = null;
+    async function openChat(code, room, roomCreatedAt = null) {
         if (currentRoom === code) return;
         currentRoom = code;
+        lastRenderedDate = null;
+        userIsNearBottom = true;
+        missedMessagesCount = 0;
+        oldestMessageKey = null;
+        initialCount = 0;
+        isInitialLoad = true;
+
+        // Clean any stale message nodes if re-entering a room
+        const msgContainer = document.getElementById("messages");
+        if (msgContainer) {
+            msgContainer.querySelectorAll(".msg-wrap, .date-divider").forEach(n => n.remove());
+        }
 
         document.getElementById("loginPage").style.display = "none";
         document.getElementById("chatPage").style.display = "flex";
@@ -5519,27 +5739,35 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
                     reader.onload = async (event) => {
                         const base64Data = event.target.result;
                         let replyPayload = activeReplyData ? { name: activeReplyData.name, text: activeReplyData.text, key: activeReplyData.key } : null;
+                        const nowTs = Date.now();
+                        let fileMsg = {
+                            name: username,
+                            senderId: myId,
+                            text: "",
+                            fileData: base64Data,
+                            fileName: file.name,
+                            fileSize: formatBytes(file.size),
+                            isFolder: false,
+                            time: getTime(),
+                            timestamp: nowTs,
+                            status: 'sent',
+                            seenBy: { [myId]: nowTs },
+                            deliveredTo: { [myId]: nowTs },
+                            replyTo: replyPayload,
+                            isDeleted: false,
+                            deletedBy: ""
+                        };
+                        if (currentBurnerSeconds > 0) {
+                            fileMsg.ttl = currentBurnerSeconds;
+                            fileMsg.expiresAt = nowTs + (currentBurnerSeconds * 1000);
+                        }
 
                         try {
-                            await push(roomRef, {
-                                name: username,
-                                senderId: myId,
-                                text: "",
-                                fileData: base64Data,
-                                fileName: file.name,
-                                fileSize: formatBytes(file.size),
-                                isFolder: false,
-                                time: getTime(),
-                                timestamp: Date.now(),
-                                status: 'sent',
-                                seenBy: { [myId]: Date.now() },
-                                deliveredTo: { [myId]: Date.now() },
-                                replyTo: replyPayload,
-                                isDeleted: false,
-                                deletedBy: ""
-                            });
-                            update(ref(db, "rooms/" + currentRoom + "/info"), { lastActive: Date.now() }).catch(() => {});
+                            await push(roomRef, fileMsg);
+                            if (window.AudioEngine) window.AudioEngine.playSendSwoosh();
+                            update(ref(db, "rooms/" + currentRoom + "/info"), { lastActive: nowTs }).catch(() => {});
                             cancelReply();
+                            window.scrollToBottomInstant();
                         } catch(err) {
                             window.showToast(`Failed to send ${file.name}: ${err.message}`, "❌");
                         }
@@ -5625,29 +5853,37 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
                     const base64Data = event.target.result;
                     const roomRef = ref(db, "rooms/" + currentRoom + "/messages");
                     let replyPayload = activeReplyData ? { name: activeReplyData.name, text: activeReplyData.text, key: activeReplyData.key } : null;
+                    const nowTs = Date.now();
+                    let folderMsg = {
+                        name: username,
+                        senderId: myId,
+                        text: "",
+                        fileData: base64Data,
+                        fileName: `${folderName}.zip`,
+                        fileSize: formatBytes(zipBlob.size),
+                        isFolder: true,
+                        folderFileCount: files.length,
+                        time: getTime(),
+                        timestamp: nowTs,
+                        status: 'sent',
+                        seenBy: { [myId]: nowTs },
+                        deliveredTo: { [myId]: nowTs },
+                        replyTo: replyPayload,
+                        isDeleted: false,
+                        deletedBy: ""
+                    };
+                    if (currentBurnerSeconds > 0) {
+                        folderMsg.ttl = currentBurnerSeconds;
+                        folderMsg.expiresAt = nowTs + (currentBurnerSeconds * 1000);
+                    }
 
                     try {
-                        await push(roomRef, {
-                            name: username,
-                            senderId: myId,
-                            text: "",
-                            fileData: base64Data,
-                            fileName: `${folderName}.zip`,
-                            fileSize: formatBytes(zipBlob.size),
-                            isFolder: true,
-                            folderFileCount: files.length,
-                            time: getTime(),
-                            timestamp: Date.now(),
-                            status: 'sent',
-                            seenBy: { [myId]: Date.now() },
-                            deliveredTo: { [myId]: Date.now() },
-                            replyTo: replyPayload,
-                            isDeleted: false,
-                            deletedBy: ""
-                        });
-                        update(ref(db, "rooms/" + currentRoom + "/info"), { lastActive: Date.now() }).catch(() => {});
+                        await push(roomRef, folderMsg);
+                        if (window.AudioEngine) window.AudioEngine.playSendSwoosh();
+                        update(ref(db, "rooms/" + currentRoom + "/info"), { lastActive: nowTs }).catch(() => {});
                         cancelReply();
                         window.showToast(`Folder "${folderName}" sent!`, "📁");
+                        window.scrollToBottomInstant();
                     } catch(err) {
                         window.showToast(`Failed to send folder: ${err.message}`, "❌");
                     }
@@ -5667,7 +5903,8 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
 
         // DRAG & DROP FOLDER AND FILE SUPPORT FOR CHAT
         const chatArea = document.getElementById("chatPage");
-        if (chatArea) {
+        if (chatArea && !chatArea._dropAttached) {
+            chatArea._dropAttached = true;
             chatArea.addEventListener("dragover", (e) => {
                 e.preventDefault();
                 e.stopPropagation();
@@ -5772,29 +6009,37 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
                             const base64Data = event.target.result;
                             const roomRef = ref(db, "rooms/" + currentRoom + "/messages");
                             let replyPayload = activeReplyData ? { name: activeReplyData.name, text: activeReplyData.text, key: activeReplyData.key } : null;
+                            const nowTs = Date.now();
+                            let dropFolderMsg = {
+                                name: username,
+                                senderId: myId,
+                                text: "",
+                                fileData: base64Data,
+                                fileName: `${dirEntry.name}.zip`,
+                                fileSize: formatBytes(zipBlob.size),
+                                isFolder: true,
+                                folderFileCount: fileItems.length,
+                                time: getTime(),
+                                timestamp: nowTs,
+                                status: 'sent',
+                                seenBy: { [myId]: nowTs },
+                                deliveredTo: { [myId]: nowTs },
+                                replyTo: replyPayload,
+                                isDeleted: false,
+                                deletedBy: ""
+                            };
+                            if (currentBurnerSeconds > 0) {
+                                dropFolderMsg.ttl = currentBurnerSeconds;
+                                dropFolderMsg.expiresAt = nowTs + (currentBurnerSeconds * 1000);
+                            }
 
                             try {
-                                await push(roomRef, {
-                                    name: username,
-                                    senderId: myId,
-                                    text: "",
-                                    fileData: base64Data,
-                                    fileName: `${dirEntry.name}.zip`,
-                                    fileSize: formatBytes(zipBlob.size),
-                                    isFolder: true,
-                                    folderFileCount: fileItems.length,
-                                    time: getTime(),
-                                    timestamp: Date.now(),
-                                    status: 'sent',
-                                    seenBy: { [myId]: Date.now() },
-                                    deliveredTo: { [myId]: Date.now() },
-                                    replyTo: replyPayload,
-                                    isDeleted: false,
-                                    deletedBy: ""
-                                });
-                                update(ref(db, "rooms/" + currentRoom + "/info"), { lastActive: Date.now() }).catch(() => {});
+                                await push(roomRef, dropFolderMsg);
+                                if (window.AudioEngine) window.AudioEngine.playSendSwoosh();
+                                update(ref(db, "rooms/" + currentRoom + "/info"), { lastActive: nowTs }).catch(() => {});
                                 cancelReply();
                                 window.showToast(`Folder "${dirEntry.name}" sent!`, "📁");
+                                window.scrollToBottomInstant();
                             } catch(err) {
                                 window.showToast(`Failed to send folder: ${err.message}`, "❌");
                             }
@@ -5819,12 +6064,14 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
             container.innerHTML = "";
 
             if (files.length === 0) {
+                window.isNextUploadViewOnce = false;
                 previewBox.style.display = "none";
                 return;
             }
             previewBox.style.display = "flex";
             if (countText) {
-                countText.innerHTML = `<strong>${files.length} Photo${files.length > 1 ? 's' : ''}</strong> Selected <span style="font-size:11px; opacity:0.85; margin-left:4px;">• Press Enter ↵ to Send</span>`;
+                const voTag = window.isNextUploadViewOnce ? `<span style="color:#38bdf8;font-weight:700;margin-right:4px;">① View Once •</span>` : "";
+                countText.innerHTML = `${voTag}<strong>${files.length} Photo${files.length > 1 ? 's' : ''}</strong> Selected <span style="font-size:11px; opacity:0.85; margin-left:4px;">• Press Enter ↵ to Send</span>`;
             }
 
             activePreviewUrls.forEach(url => URL.revokeObjectURL(url));
@@ -5838,7 +6085,6 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
                 container.appendChild(imgElement);
             }
 
-            // Auto-focus message input so pressing Enter immediately sends the photo(s)
             if (msgInput) {
                 msgInput.focus();
             }
@@ -5864,39 +6110,34 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
 
         const messagesQuery = query(ref(db, "rooms/" + code + "/messages"), limitToLast(50));
 
-        onChildAdded(messagesQuery, (data) => {
-            if (!oldestMessageKey) {
-                oldestMessageKey = data.key;
-            }
-            initialCount++;
-            if (initialCount >= 50) {
-                document.getElementById("loadOlderContainer").style.display = "block";
-            }
-
-            let msg = data.val();
+        const appendMessageToChat = (msg, msgKey, playPopSound = false) => {
+            if (!msg || document.getElementById("msg-" + msgKey)) return;
             const now = Date.now();
-            if (msg && msg.timestamp && (now - msg.timestamp > TEN_DAYS_MS)) {
-                remove(ref(db, "rooms/" + code + "/messages/" + data.key)).catch(() => {});
+            if (msg.timestamp && (now - msg.timestamp > TEN_DAYS_MS)) {
+                remove(ref(db, "rooms/" + code + "/messages/" + msgKey)).catch(() => {});
+                return;
+            }
+            if (msg.expiresAt && (now >= msg.expiresAt)) {
+                remove(ref(db, "rooms/" + code + "/messages/" + msgKey)).catch(() => {});
                 return;
             }
 
             // Realtime Read & Delivery Receipt Tracking
-            if (msg && (msg.name !== username || (msg.senderId && msg.senderId !== myId))) {
+            if (msg.name !== username || (msg.senderId && msg.senderId !== myId)) {
                 if (!msg.deliveredTo || !msg.deliveredTo[myId]) {
-                    update(ref(db, "rooms/" + code + "/messages/" + data.key + "/deliveredTo"), {
+                    update(ref(db, "rooms/" + code + "/messages/" + msgKey + "/deliveredTo"), {
                         [myId]: Date.now()
                     }).catch(() => {});
                 }
                 if (document.visibilityState === "visible") {
                     if (!msg.seenBy || !msg.seenBy[myId]) {
-                        update(ref(db, "rooms/" + code + "/messages/" + data.key + "/seenBy"), {
+                        update(ref(db, "rooms/" + code + "/messages/" + msgKey + "/seenBy"), {
                             [myId]: Date.now()
                         }).catch(() => {});
                     }
                 }
             }
 
-            // Format and append Date Divider
             const msgDateLabel = formatMessageDateLabel(msg.timestamp || Date.now());
             const msgArea = document.getElementById("messages");
             if (msgDateLabel !== lastRenderedDate) {
@@ -5907,26 +6148,52 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
                 msgArea.appendChild(dateDiv);
             }
 
-            let wrap = renderMessageBubble(msg, data.key);
+            let wrap = renderMessageBubble(msg, msgKey);
             msgArea.appendChild(wrap);
 
-            if (msg.name !== username) {
+            if (playPopSound && msg.name !== username) {
                 if (window.AudioEngine) {
                     window.AudioEngine.playReceivePop();
                 } else {
                     playNotificationSound();
                 }
             }
+        };
 
-            if (userIsNearBottom) {
-                msgArea.scrollTop = msgArea.scrollHeight;
-            } else {
-                if (msg.name !== username) {
-                    missedMessagesCount++;
-                    const badge = document.getElementById("unreadCountBadge");
-                    badge.innerText = missedMessagesCount;
-                    badge.style.display = "flex";
+        // 1. Load initial batch cleanly & snap directly to bottom without triggering scroll-away or 50 pop sounds
+        try {
+            const initialSnap = await get(messagesQuery);
+            if (initialSnap.exists()) {
+                initialSnap.forEach((child) => {
+                    if (!oldestMessageKey) oldestMessageKey = child.key;
+                    initialCount++;
+                    appendMessageToChat(child.val(), child.key, false);
+                });
+                if (initialCount >= 50) {
+                    document.getElementById("loadOlderContainer").style.display = "block";
                 }
+            }
+        } catch (err) {
+            console.error("Initial load error:", err);
+        }
+
+        window.scrollToBottomInstant();
+        isInitialLoad = false;
+
+        // 2. Listen for newly incoming messages after initial batch
+        onChildAdded(messagesQuery, (data) => {
+            if (document.getElementById("msg-" + data.key)) return;
+            if (!oldestMessageKey) oldestMessageKey = data.key;
+            const msg = data.val();
+            appendMessageToChat(msg, data.key, true);
+
+            if (userIsNearBottom || (msg && msg.name === username)) {
+                window.scrollToBottomInstant();
+            } else if (msg && msg.name !== username) {
+                missedMessagesCount++;
+                const badge = document.getElementById("unreadCountBadge");
+                badge.innerText = missedMessagesCount;
+                badge.style.display = "flex";
             }
         });
 
@@ -5940,11 +6207,24 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
                 }
             }
         });
+
+        onChildRemoved(messagesQuery, (data) => {
+            const targetWrap = document.getElementById("msg-" + data.key);
+            if (targetWrap) {
+                if (targetWrap._burnerInterval) clearInterval(targetWrap._burnerInterval);
+                targetWrap.classList.add("disintegrate-out");
+                setTimeout(() => {
+                    if (targetWrap.parentNode) targetWrap.parentNode.removeChild(targetWrap);
+                }, 350);
+            }
+            if (activeReplyData && activeReplyData.key === data.key) {
+                cancelReply();
+            }
+        });
     }
 
     window.sendMessage = async () => {
         let textInput = document.getElementById("messageInput");
-        // Keep the exact text so pasted code retains every newline and indent.
         let text = textInput.value;
         let fileInput = document.getElementById("imageInput");
         let files = fileInput.files;
@@ -5954,7 +6234,6 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
         if (text.trim() === "" && files.length === 0) return;
 
         sendBtn.disabled = true;
-        textInput.disabled = true;
 
         const roomRef = ref(db, "rooms/" + currentRoom + "/messages");
         let replyPayload = null;
@@ -5962,10 +6241,20 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
             replyPayload = { name: activeReplyData.name, text: activeReplyData.text, key: activeReplyData.key };
         }
 
+        const isPhotoBatch = files.length > 0;
+        const viewOnceFlag = window.isNextUploadViewOnce ? true : false;
+
+        // Immediately clear input for text-only sends so mobile keyboard stays open without flicker
+        if (!isPhotoBatch) {
+            textInput.value = "";
+            textInput.style.height = "auto";
+            cancelReply();
+        }
+
         try {
-            if (files.length > 0) {
+            if (isPhotoBatch) {
                 remove(ref(db, "rooms/" + currentRoom + "/typing/" + myId));
-            if (window.AudioEngine) window.AudioEngine.playSendSwoosh();
+                textInput.disabled = true;
 
                 for (let i = 0; i < files.length; i++) {
                     sendBtn.innerText = `${i + 1}/${files.length} ⏳`;
@@ -5974,70 +6263,84 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
                     const photoData = await processPhotoHD(files[i]);
                     if (!photoData.url) continue;
 
-                    await push(roomRef, {
+                    const nowTs = Date.now();
+                    let photoPayload = {
                         name: username,
                         senderId: myId,
                         text: (i === 0) ? text : "",
                         image: photoData.url,
-                        isViewOnce: window.isNextUploadViewOnce ? true : false,
+                        isViewOnce: viewOnceFlag,
                         originalName: photoData.originalName,
                         time: getTime(),
-                        timestamp: Date.now(),
+                        timestamp: nowTs,
                         status: 'sent',
-                        seenBy: { [myId]: Date.now() },
-                        deliveredTo: { [myId]: Date.now() },
+                        seenBy: { [myId]: nowTs },
+                        deliveredTo: { [myId]: nowTs },
                         replyTo: replyPayload,
                         isDeleted: false,
                         deletedBy: ""
-                    });
-                    window.isNextUploadViewOnce = false;
+                    };
+                    if (currentBurnerSeconds > 0) {
+                        photoPayload.ttl = currentBurnerSeconds;
+                        photoPayload.expiresAt = nowTs + (currentBurnerSeconds * 1000);
+                    }
+                    await push(roomRef, photoPayload);
                     if (files.length > 1) await new Promise(r => setTimeout(r, 60));
                 }
+                if (window.AudioEngine) window.AudioEngine.playSendSwoosh();
+                window.isNextUploadViewOnce = false;
                 update(ref(db, "rooms/" + currentRoom + "/info"), { lastActive: Date.now() }).catch(() => {});
+                textInput.value = "";
+                textInput.style.height = "auto";
+                fileInput.value = "";
+                document.getElementById("previewThumbsContainer").innerHTML = "";
+                document.getElementById("previewBox").style.display = "none";
+                cancelReply();
             } else {
+                const nowTs = Date.now();
                 let msgPayload = {
                     name: username,
                     senderId: myId,
                     text: text,
                     image: "",
                     time: getTime(),
-                    timestamp: Date.now(),
+                    timestamp: nowTs,
                     status: 'sent',
-                    seenBy: { [myId]: Date.now() },
-                    deliveredTo: { [myId]: Date.now() },
+                    seenBy: { [myId]: nowTs },
+                    deliveredTo: { [myId]: nowTs },
                     replyTo: replyPayload,
                     isDeleted: false,
                     deletedBy: ""
                 };
                 if (currentBurnerSeconds > 0) {
                     msgPayload.ttl = currentBurnerSeconds;
-                    msgPayload.expiresAt = Date.now() + (currentBurnerSeconds * 1000);
+                    msgPayload.expiresAt = nowTs + (currentBurnerSeconds * 1000);
                 }
                 await push(roomRef, msgPayload);
-                update(ref(db, "rooms/" + currentRoom + "/info"), { lastActive: Date.now() }).catch(() => {});
+                if (window.AudioEngine) window.AudioEngine.playSendSwoosh();
+                update(ref(db, "rooms/" + currentRoom + "/info"), { lastActive: nowTs }).catch(() => {});
             }
             remove(ref(db, "rooms/" + currentRoom + "/typing/" + myId));
-        } catch (error) { window.showToast(error.message, "⚠️"); }
-
-        textInput.value = "";
-        textInput.style.height = "auto";
-        fileInput.value = "";
-        document.getElementById("previewThumbsContainer").innerHTML = "";
-        document.getElementById("previewBox").style.display = "none";
-        cancelReply();
+        } catch (error) {
+            if (!isPhotoBatch) textInput.value = text;
+            window.showToast(error.message, "⚠️");
+        }
 
         sendBtn.disabled = false;
         sendBtn.innerText = "➤";
         textInput.placeholder = "Message";
         textInput.disabled = false;
-        textInput.focus();
-        
-        setTimeout(() => { handleScrollToBottomClick(); }, 50);
+        if (isPhotoBatch || document.activeElement === textInput) {
+            textInput.focus();
+        }
+        window.scrollToBottomInstant();
     };
 
     function showMenu(bubbleElement) {
         removeMenu();
         const msgText = bubbleElement.getAttribute("data-msgtext");
+        const msgPreview = bubbleElement.getAttribute("data-msgpreview") || msgText || "Message";
+        const copyableText = bubbleElement.getAttribute("data-copytext") || "";
         const msgKey = bubbleElement.getAttribute("data-msgkey");
         const msgName = bubbleElement.getAttribute("data-msgname");
         const isDeleted = bubbleElement.getAttribute("data-deleted") === "true";
@@ -6064,7 +6367,7 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
         pinItem.style.color = "#38bdf8";
         pinItem.innerText = "📌 Pin Message to Top";
         pinItem.onclick = () => {
-            window.pinMessage(msgKey, msgName, msgText);
+            window.pinMessage(msgKey, msgName, msgPreview);
             removeMenu();
         };
         menu.appendChild(pinItem);
@@ -6088,16 +6391,18 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
         replyItem.className = "menu-item";
         replyItem.innerText = "⤺ Reply";
         replyItem.onclick = () => {
-            window.initiateReply(msgName, msgText, msgKey, false);
+            window.initiateReply(msgName, msgPreview, msgKey, false);
             removeMenu();
         };
         menu.appendChild(replyItem);
 
-        const copyItem = document.createElement("div");
-        copyItem.className = "menu-item";
-        copyItem.innerText = "📋 Copy Message";
-        copyItem.onclick = () => { copyText(msgText); };
-        menu.appendChild(copyItem);
+        if (copyableText && copyableText.trim() !== "") {
+            const copyItem = document.createElement("div");
+            copyItem.className = "menu-item";
+            copyItem.innerText = "📋 Copy Message";
+            copyItem.onclick = () => { copyText(copyableText); };
+            menu.appendChild(copyItem);
+        }
 
         if (msgName === username) {
             const deleteItem = document.createElement("div");
@@ -6111,8 +6416,8 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
         if (hasImage) {
             const downloadItem = document.createElement("div");
             downloadItem.className = "menu-item";
-            downloadItem.innerText = "⬇ Download HD Image";
             const imgFileName = bubbleElement.getAttribute("data-imgname") || "chat_photo_hd.jpg";
+            downloadItem.innerText = imgFileName.endsWith(".gif") ? "⬇ Download GIF" : "⬇ Download HD Image";
             downloadItem.onclick = () => { downloadImage(hasImage.src, imgFileName); };
             menu.appendChild(downloadItem);
         }
@@ -6161,6 +6466,14 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.
         update(msgRef, {
             isDeleted: true,
             deletedBy: username,
+            type: "",
+            question: "",
+            options: null,
+            votes: null,
+            fileUrl: "",
+            isViewOnce: false,
+            viewedBy: null,
+            expiresAt: null,
             text: "",
             image: "",
             originalName: "",
