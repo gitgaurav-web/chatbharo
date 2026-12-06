@@ -831,6 +831,9 @@
             background-size: 24px 24px;
         }
         /* Push messages toward bottom like WhatsApp when chat has few messages */
+        #messages > * {
+            flex-shrink: 0;
+        }
         .chat-security-banner {
             margin-bottom: auto !important;
         }
@@ -5214,6 +5217,9 @@
             } else {
                 bar.style.display = "none";
                 bar.removeAttribute("data-msg-id");
+            }
+            if (userIsNearBottom && window.scrollToBottomInstant) {
+                window.scrollToBottomInstant();
             }
         });
     }
